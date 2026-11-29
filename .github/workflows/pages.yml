@@ -75,6 +75,11 @@ jobs:
           set -euo pipefail
           python3 examples/sla_spatial_contract_cpu.py | tee /tmp/sla-spatial.log
           grep -q 'PASS ALL: SLA independent synthetic spatial contracts' /tmp/sla-spatial.log
+      - name: Validate EgoLAM geometry and latent-label CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/egolam_contract_cpu.py | tee /tmp/egolam-contract.log
+          grep -q 'PASS ALL: EgoLAM independent synthetic contracts' /tmp/egolam-contract.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -766,3 +771,12 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS SLA HTML KaTeX and two SVG checks."
+          check_html "/04-human-to-robot/egolam-head-hand-latent-action/" 12
+          for name in egolam-system egolam-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/egolam-verified.svg
+            grep -q '<svg' /tmp/egolam-verified.svg
+            grep -q '</svg>' /tmp/egolam-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS EgoLAM HTML KaTeX and two SVG checks."
