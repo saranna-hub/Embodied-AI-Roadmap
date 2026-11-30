@@ -80,6 +80,11 @@ jobs:
           set -euo pipefail
           python3 examples/egolam_contract_cpu.py | tee /tmp/egolam-contract.log
           grep -q 'PASS ALL: EgoLAM independent synthetic contracts' /tmp/egolam-contract.log
+      - name: Validate VLA-MOPD local flow and retention CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/vla_mopd_contract_cpu.py | tee /tmp/vla-mopd-contract.log
+          grep -q 'PASS ALL: VLA-MOPD independent synthetic contracts' /tmp/vla-mopd-contract.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -780,3 +785,13 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS EgoLAM HTML KaTeX and two SVG checks."
+
+          check_html "/01-foundations/vla/vla-mopd-on-policy-distillation/" 12
+          for name in vla-mopd-system vla-mopd-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/vla-mopd-verified.svg
+            grep -q '<svg' /tmp/vla-mopd-verified.svg
+            grep -q '</svg>' /tmp/vla-mopd-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS VLA-MOPD HTML KaTeX and two SVG checks."
