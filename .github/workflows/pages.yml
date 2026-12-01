@@ -85,6 +85,11 @@ jobs:
           set -euo pipefail
           python3 examples/vla_mopd_contract_cpu.py | tee /tmp/vla-mopd-contract.log
           grep -q 'PASS ALL: VLA-MOPD independent synthetic contracts' /tmp/vla-mopd-contract.log
+      - name: Validate DataForgeVLA synthetic action and source contracts
+        run: |
+          set -euo pipefail
+          python3 examples/dataforgevla_contract_cpu.py | tee /tmp/dataforgevla-contract.log
+          grep -q 'PASS ALL: DataForgeVLA independent synthetic contracts' /tmp/dataforgevla-contract.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -795,3 +800,13 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS VLA-MOPD HTML KaTeX and two SVG checks."
+
+          check_html "/02-data-engineering/dataforgevla-synthetic-video-action-contract/" 12
+          for name in dataforgevla-system dataforgevla-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/dataforgevla-verified.svg
+            grep -q '<svg' /tmp/dataforgevla-verified.svg
+            grep -q '</svg>' /tmp/dataforgevla-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS DataForgeVLA HTML KaTeX and two SVG checks."
