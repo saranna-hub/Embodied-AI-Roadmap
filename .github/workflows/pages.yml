@@ -90,6 +90,11 @@ jobs:
           set -euo pipefail
           python3 examples/dataforgevla_contract_cpu.py | tee /tmp/dataforgevla-contract.log
           grep -q 'PASS ALL: DataForgeVLA independent synthetic contracts' /tmp/dataforgevla-contract.log
+      - name: Validate Pi05 Euler accuracy and stability CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/pi05_euler_stability_cpu.py | tee /tmp/pi05-euler-stability.log
+          grep -q 'PASS ALL: Pi05 Euler independent synthetic contracts' /tmp/pi05-euler-stability.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -810,3 +815,13 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS DataForgeVLA HTML KaTeX and two SVG checks."
+
+          check_html "/01-foundations/vla/pi05-euler-accuracy-stability/" 12
+          for name in euler-stability-system euler-stability-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/euler-stability-verified.svg
+            grep -q '<svg' /tmp/euler-stability-verified.svg
+            grep -q '</svg>' /tmp/euler-stability-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS Pi05 Euler HTML KaTeX and two SVG checks."
