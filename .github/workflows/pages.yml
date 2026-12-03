@@ -95,6 +95,11 @@ jobs:
           set -euo pipefail
           python3 examples/pi05_euler_stability_cpu.py | tee /tmp/pi05-euler-stability.log
           grep -q 'PASS ALL: Pi05 Euler independent synthetic contracts' /tmp/pi05-euler-stability.log
+      - name: Validate PICES perturbation and horizon CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/pices_horizon_contract_cpu.py | tee /tmp/pices-contract.log
+          grep -q 'PASS ALL: PICES independent synthetic contracts' /tmp/pices-contract.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -825,3 +830,13 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS Pi05 Euler HTML KaTeX and two SVG checks."
+          
+          check_html "/05-control/pices-perturbation-adaptive-horizon/" 12
+          for name in pices-system pices-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/pices-verified.svg
+            grep -q '<svg' /tmp/pices-verified.svg
+            grep -q '</svg>' /tmp/pices-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS PICES HTML KaTeX and two SVG checks."
