@@ -115,6 +115,11 @@ jobs:
           set -euo pipefail
           python3 examples/steerumi_energy_contract_cpu.py | tee /tmp/steerumi-contract.log
           grep -q 'PASS ALL: SteerUMI independent synthetic contracts' /tmp/steerumi-contract.log
+      - name: Validate SpecWAM dual-branch flow CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/specwam_dual_branch_cpu.py | tee /tmp/specwam-contract.log
+          grep -q 'PASS ALL: SpecWAM independent synthetic contracts' /tmp/specwam-contract.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -883,3 +888,12 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS SteerUMI HTML KaTeX and two SVG checks."
+          check_html "/01-foundations/world-models/specwam-draft-correct-decoding/" 12
+          for name in specwam-system specwam-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/specwam-verified.svg
+            grep -q '<svg' /tmp/specwam-verified.svg
+            grep -q '</svg>' /tmp/specwam-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS SpecWAM HTML KaTeX and two SVG checks."
