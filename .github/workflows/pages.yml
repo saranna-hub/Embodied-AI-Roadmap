@@ -130,6 +130,11 @@ jobs:
           set -euo pipefail
           python3 examples/dchil_residual_contract_cpu.py | tee /tmp/dchil-contract.log
           grep -q 'PASS ALL: DC-HIL independent synthetic contracts' /tmp/dchil-contract.log
+      - name: Validate ActionCap motion facts CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/actioncap_motion_facts_cpu.py | tee /tmp/actioncap-contract.log
+          grep -q 'PASS ALL: ActionCap independent synthetic contracts' /tmp/actioncap-contract.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -925,3 +930,12 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS DC-HIL HTML KaTeX and two SVG checks."
+          check_html "/02-data-engineering/actioncap-log-motion-caption/" 12
+          for name in actioncap-system actioncap-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/actioncap-verified.svg
+            grep -q '<svg' /tmp/actioncap-verified.svg
+            grep -q '</svg>' /tmp/actioncap-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS ActionCap HTML KaTeX and two SVG checks."
