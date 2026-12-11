@@ -135,6 +135,11 @@ jobs:
           set -euo pipefail
           python3 examples/actioncap_motion_facts_cpu.py | tee /tmp/actioncap-contract.log
           grep -q 'PASS ALL: ActionCap independent synthetic contracts' /tmp/actioncap-contract.log
+      - name: Validate PIVOT signed flow and distributional TD CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/pivot_trfo_cpu.py | tee /tmp/pivot-trfo.log
+          grep -q 'PASS ALL: PIVOT independent synthetic contracts' /tmp/pivot-trfo.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -939,3 +944,14 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS ActionCap HTML KaTeX and two SVG checks."
+
+          check_html "/05-control/pivot-trfo-deployment-experience/" 12
+          for name in pivot-trfo-system pivot-trfo-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors \
+              --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/pivot-trfo-verified.svg
+            grep -q '<svg' /tmp/pivot-trfo-verified.svg
+            grep -q '</svg>' /tmp/pivot-trfo-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS PIVOT HTML KaTeX and two SVG checks."
