@@ -140,6 +140,11 @@ jobs:
           set -euo pipefail
           python3 examples/pivot_trfo_cpu.py | tee /tmp/pivot-trfo.log
           grep -q 'PASS ALL: PIVOT independent synthetic contracts' /tmp/pivot-trfo.log
+      - name: Validate Gaia-VLA relative ray and attention CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/gaia_vla_geometry_cpu.py | tee /tmp/gaia-vla.log
+          grep -q 'PASS ALL: Gaia-VLA independent synthetic contracts' /tmp/gaia-vla.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -955,3 +960,12 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS PIVOT HTML KaTeX and two SVG checks."
+          check_html "/01-foundations/vla/gaia-vla-end-effector-rays/" 12
+          for name in gaia-vla-system gaia-vla-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/gaia-vla-verified.svg
+            grep -q '<svg' /tmp/gaia-vla-verified.svg
+            grep -q '</svg>' /tmp/gaia-vla-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS Gaia-VLA HTML KaTeX and two SVG checks."
