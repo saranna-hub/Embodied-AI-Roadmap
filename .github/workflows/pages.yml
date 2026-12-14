@@ -150,6 +150,11 @@ jobs:
           set -euo pipefail
           python3 examples/edge_expert_vla_cpu.py | tee /tmp/edge-expert-vla.log
           grep -q 'PASS ALL: EE-VLA independent synthetic contracts' /tmp/edge-expert-vla.log
+      - name: Validate WM4VLA timing and causality CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/wm4vla_timing_contract_cpu.py | tee /tmp/wm4vla-timing.log
+          grep -q 'PASS ALL: WM4VLA independent synthetic contracts' /tmp/wm4vla-timing.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -984,3 +989,14 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS EE-VLA HTML KaTeX and two SVG checks."
+
+          check_html "/01-foundations/world-models/wm4vla-execution-aligned-foresight/" 12
+          for name in wm4vla-system wm4vla-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors \
+              --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/wm4vla-verified.svg
+            grep -q '<svg' /tmp/wm4vla-verified.svg
+            grep -q '</svg>' /tmp/wm4vla-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS WM4VLA HTML KaTeX and two SVG checks."
