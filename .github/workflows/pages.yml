@@ -155,6 +155,11 @@ jobs:
           set -euo pipefail
           python3 examples/wm4vla_timing_contract_cpu.py | tee /tmp/wm4vla-timing.log
           grep -q 'PASS ALL: WM4VLA independent synthetic contracts' /tmp/wm4vla-timing.log
+      - name: Validate GLA latent-action and masked flow CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/gla_mvp_lam_contract_cpu.py | tee /tmp/gla-mvp.log
+          grep -q 'PASS ALL: GLA independent synthetic contracts' /tmp/gla-mvp.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -1000,3 +1005,12 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS WM4VLA HTML KaTeX and two SVG checks."
+          check_html "/01-foundations/vla/gla-mvp-lam-v2/" 12
+          for name in gla-mvp-system gla-mvp-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/gla-mvp-verified.svg
+            grep -q '<svg' /tmp/gla-mvp-verified.svg
+            grep -q '</svg>' /tmp/gla-mvp-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS GLA HTML KaTeX and two SVG checks."
