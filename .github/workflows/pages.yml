@@ -160,6 +160,11 @@ jobs:
           set -euo pipefail
           python3 examples/gla_mvp_lam_contract_cpu.py | tee /tmp/gla-mvp.log
           grep -q 'PASS ALL: GLA independent synthetic contracts' /tmp/gla-mvp.log
+      - name: Validate Instruction Write-Back KV CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/instruction_writeback_contract_cpu.py | tee /tmp/instruction-writeback.log
+          grep -q 'PASS ALL: Instruction Write-Back independent synthetic contracts' /tmp/instruction-writeback.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -1014,3 +1019,13 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS GLA HTML KaTeX and two SVG checks."
+
+          check_html "/01-foundations/vla/instruction-writeback-kv-cache/" 12
+          for name in instruction-writeback-system instruction-writeback-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/instruction-writeback-verified.svg
+            grep -q '<svg' /tmp/instruction-writeback-verified.svg
+            grep -q '</svg>' /tmp/instruction-writeback-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS Instruction Write-Back HTML KaTeX and two SVG checks."
