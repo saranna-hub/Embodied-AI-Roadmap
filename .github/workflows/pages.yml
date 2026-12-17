@@ -170,6 +170,11 @@ jobs:
           set -euo pipefail
           python3 examples/tate_trajectory_contract_cpu.py | tee /tmp/tate.log
           grep -q 'PASS ALL: TATE independent synthetic contracts' /tmp/tate.log
+      - name: Validate Anneal geometry and dual-hand annotation CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/anneal_ego_contract_cpu.py | tee /tmp/anneal-ego.log
+          grep -q 'PASS ALL: Anneal independent synthetic contracts' /tmp/anneal-ego.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -1044,3 +1049,13 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS TATE HTML KaTeX and two SVG checks."
+
+          check_html "/03-perception/anneal-world-model-ego-annotation/" 12
+          for name in anneal-system anneal-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/anneal-verified.svg
+            grep -q '<svg' /tmp/anneal-verified.svg
+            grep -q '</svg>' /tmp/anneal-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS Anneal HTML KaTeX and two SVG checks."
