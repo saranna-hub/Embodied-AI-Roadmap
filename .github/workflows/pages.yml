@@ -190,6 +190,11 @@ jobs:
           set -euo pipefail
           python3 examples/ego_mint_behavior_contract_cpu.py | tee /tmp/ego-mint.log
           grep -q 'PASS ALL: Ego-MINT independent synthetic contracts' /tmp/ego-mint.log
+      - name: Validate Awaken-HI independent CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/awaken_hi_motion_contract_cpu.py | tee /tmp/awaken-hi.log
+          grep -q 'PASS ALL: Awaken-HI independent synthetic contracts' /tmp/awaken-hi.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -1103,3 +1108,12 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS Ego-MINT HTML KaTeX and two SVG checks."
+          check_html "/04-human-to-robot/awaken-hi-shared-motion-expert/" 12
+          for name in awaken-hi-system awaken-hi-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/awaken-hi-verified.svg
+            grep -q '<svg' /tmp/awaken-hi-verified.svg
+            grep -q '</svg>' /tmp/awaken-hi-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS Awaken-HI HTML KaTeX and two SVG checks."
