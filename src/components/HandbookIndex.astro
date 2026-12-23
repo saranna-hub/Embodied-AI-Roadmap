@@ -1,0 +1,48 @@
+---
+import {getCollection} from 'astro:content';
+const titles=['指南与记录','00 预备知识','01 具身基础模型','02 具身数据工程','03 感知与重建','04 人类示范迁移','05 控制与执行','06 仿真与评测'];
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const lessons=(await getCollection('docs')).map(entry=>{
+  const slug=entry.id.replace(/\.mdx?$/,'').replace(/(^|\/)index$/,'').replace(/\/$/,'');
+  const group=slug.match(/^0([0-6])-/);
+  return {title:entry.data.title,slug,group:group?Number(group[1])+1:0,href:base+'/'+(slug?slug+'/':'')};
+}).sort((a,b)=>a.slug.localeCompare(b.slug));
+---
+<div id="book-index">
+  <label for="lesson-query">筛选标题或路径</label>
+  <input type="search" id="lesson-query" placeholder="例如 手部、ego、LeRobot 或 π₀" autocomplete="off" />
+  <p aria-live="polite" id="match-count">共 {lessons.length} 个页面</p>
+  {titles.map((title,i)=><section>
+    <h2>{title}</h2>
+    <ul>{lessons.filter(v=>v.group===i).map(v=><li data-id={v.slug}><a href={v.href}>{v.title}</a></li>)}</ul>
+  </section>)}
+</div>
+<style>
+#book-index input{display:block;width:100%;padding:.7rem 1rem;font:inherit;color:inherit;background:var(--sl-color-bg);border:1px solid var(--sl-color-gray-3);border-radius:.5rem;margin-top:.4rem}
+#book-index p{font-variant-numeric:tabular-nums;color:var(--sl-color-text-accent);margin-top:.5rem}
+#book-index section{border-top:1px solid var(--sl-color-gray-5);padding:1rem 0}
+#book-index h2{font-size:1.23rem}
+#book-index li{margin:.6rem 0;overflow-wrap:anywhere}
+#book-index [hidden]{display:none}
+</style>
+<script>
+  const index=document.getElementById('book-index')!;
+  const input=index.querySelector('input')!;
+  const clean=(s:string)=>s.normalize('NFKC').toLowerCase();
+  function filterLessons(){
+    const q=clean(input.value).trim().split(/\s+/);
+    let n=0;
+    index.querySelectorAll('section').forEach(group=>{
+      const start=n;
+      group.querySelectorAll('li').forEach(row=>{
+        const words=clean(row.textContent+' '+row.dataset.id);
+        row.hidden=!q.every(t=>words.includes(t));
+        if(!row.hidden) n++;
+      });
+      group.hidden=n===start;
+    });
+    index.querySelector('#match-count')!.textContent=n?'共 '+n+' 个页面':'没有匹配，请缩短关键词或清空搜索框。';
+  }
+  input.addEventListener('input',filterLessons);
+  filterLessons();
+</script>

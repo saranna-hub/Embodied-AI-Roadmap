@@ -14,7 +14,11 @@ export default defineConfig({
     customCss: ['./src/styles/custom.css'],
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/saranna-hub/Embodied-AI-Roadmap' }],
     sidebar: [
-      { label: '开始学习', items: [{label:'阅读指南',slug:'start'}, {label:'技术地图',slug:'taxonomy'}, {label:'研究记录',slug:'radar'}] },
+      { label: '开始学习', items: [
+        {label:'EGO 数据与手部位姿',slug:'ego'}, {label:'全部课程',slug:'catalog'},
+        {label:'每日研究记录',slug:'radar'}, {label:'阅读指南',slug:'start'},
+        {label:'技术地图',slug:'taxonomy'}, {label:'内容与复现进度',slug:'status'}
+      ] },
       { label: '00 预备知识', autogenerate: { directory: '00-prerequisites' } },
       { label: '01 具身基础模型', autogenerate: { directory: '01-foundations' } },
       { label: '02 具身数据工程', autogenerate: { directory: '02-data-engineering' } },

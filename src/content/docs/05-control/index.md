@@ -6,6 +6,10 @@ sidebar:
 
 本章专注策略输出到真实控制信号的闭环：异步推理、动作块调度、运动学、轨迹优化、双臂执行及异常恢复。
 
+## 从双手示范开始
+
+用 [双臂取放与插接](./mobile-dual-arm/) 设计控制组、负对照与失败分类。接续 [EGO 学习路线](/Embodied-AI-Roadmap/ego/) 中的重定向环节。
+
 ## 已发布的深度教程
 
 - [RTC：π₀.₅ 异步动作块、软掩码 VJP 与训练期前缀条件化](/Embodied-AI-Roadmap/05-control/rtc-inference-training-time-action-conditioning/)（2026-11-10）：NeurIPS 2025 RTC + 后续 Training-Time RTC、LeRobot 固定源码核验、两图、CPU 时序与 loss 契约。讲清模型推理延迟如何映射到真实机器人动作。

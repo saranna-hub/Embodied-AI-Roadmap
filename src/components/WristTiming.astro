@@ -1,0 +1,42 @@
+<section class="wrist" aria-label="手腕同步误差计算器">
+  <div class="fields">
+    <label>头部角速度 <output>150 °/s</output><input type="range" min="0" max="360" step="5" value="150" /></label>
+    <label>头姿时间偏差 <output>10 ms</output><input type="range" min="0" max="40" step="1" value="10" /></label>
+    <label>手到转轴的垂距 <output>50 cm</output><input type="range" min="10" max="100" step="5" value="50" /></label>
+  </div>
+  <div class="reading" aria-live="polite"><b>13.09 mm</b><span>转角偏差 1.50°</span></div>
+  <div class="meter"><i></i><em></em></div>
+  <p>竖线标记 5 mm，色条显示 0–20 mm，超出后读上方数值。</p>
+  <button type="button">恢复示例值</button>
+</section>
+<script>
+  function mountLab() {
+    document.querySelectorAll<HTMLElement>('.wrist').forEach(box=>{
+      if (box.dataset.mounted) return;
+      box.dataset.mounted='yes';
+      const knobs=Array.from(box.querySelectorAll('input'));
+      const update=()=>{
+        const [w,t,d]=knobs.map(el=>Number(el.value));
+        box.querySelectorAll('output').forEach((el,i)=>el.value=knobs[i].value+[' °/s',' ms',' cm'][i]);
+        const deg=w*t/1000, mm=20*d*Math.sin(Math.PI*deg/360);
+        box.querySelector('b')!.textContent=mm.toFixed(2)+' mm';
+        box.querySelector('span')!.textContent='转角偏差 '+deg.toFixed(2)+'°';
+        const bar=box.querySelector('i')!;
+        bar.style.width=Math.min(100,mm*5)+'%';
+        bar.style.background=mm>5?'#ffbe75':'#67e1c0';
+      };
+      knobs.forEach(el=>el.addEventListener('input',update));
+      box.querySelector('button')!.onclick=()=>{knobs.forEach(el=>el.value=el.defaultValue);update()};
+      update();
+    });
+  }
+  mountLab();
+  document.addEventListener('astro:page-load',mountLab);
+</script>
+<style>
+.wrist{padding:clamp(1rem,4vw,2rem);border:1px solid #315067;border-radius:16px;background:#0e2031;color:#ebf5ff}
+.wrist .fields{display:grid;gap:1rem}.wrist label,.wrist input{display:block;width:100%;margin:0}.wrist input{accent-color:#67e1c0;margin-top:.6rem;cursor:pointer}
+.wrist output{float:right;color:#8ff2db;font-variant-numeric:tabular-nums}.reading{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.reading b{font-size:2rem}.wrist .reading span{margin:0}
+.meter{position:relative;height:.8rem;background:#2c4254;border-radius:3px}.meter i{display:block;background:#ffbe75;height:100%;width:65.45%;border-radius:3px}.meter em{position:absolute;top:-.25rem;left:25%;height:1.3rem;width:2px;background:#fff;margin:0}
+.wrist p{font-size:.925rem;color:#c5d7e7}.wrist button{cursor:pointer;color:#bff7ed;border-radius:6px;border:1px solid #4b766e;background:#17393b;padding:.4rem .8rem;font:inherit}
+</style>

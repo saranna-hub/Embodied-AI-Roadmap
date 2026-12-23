@@ -13,7 +13,7 @@
 5. **控制与执行**：运动规划、双臂协调、力控和任务编排。
 6. **仿真与评测**：MuJoCo、Isaac Sim、基准测试与真机验证。
 
-当前集中补充前四个领域。**未完成的论文列在进度表中，不用自动生成的空文章充数。**
+近期主线为 [EGO 数据处理与手部位姿](https://saranna-hub.github.io/Embodied-AI-Roadmap/ego/)。[全部课程](https://saranna-hub.github.io/Embodied-AI-Roadmap/catalog/) · [研究记录](https://saranna-hub.github.io/Embodied-AI-Roadmap/radar/) · [双鱼眼错时实验](examples/ego_hand_lab.py)
 
 ## 已编写的代表教程
 

@@ -1,0 +1,40 @@
+---
+title: "EGO 数据处理与手部位姿"
+description: "从多路鱼眼原始视频和惯性测量恢复世界坐标中的双手，逐级检验训练标签。"
+sidebar:
+  order: 1
+---
+
+**先拍一个能看出错在哪儿的片段。** 左手按住桌角，左右转头，保持左手不动。然后让右手穿过左手上方，遮挡后再分开。第一段检查世界系是否稳定，第二段检查左右手身份和遮挡恢复。没有独立真值时，这两段能帮助定位问题，只能说明一致性。
+
+[直接做转头实验](/Embodied-AI-Roadmap/03-perception/ego-wrist-lab/) · [看双手精度对照](/Embodied-AI-Roadmap/03-perception/ego-hands/) · [检索全部课程](/Embodied-AI-Roadmap/catalog/)
+
+## 六节实操
+
+每一步都保留上一层的原始索引。排错时沿着同一只手、同一个曝光时刻往回查。
+
+| 顺序 | 学习任务 | 交付物与检查方式 |
+| --- | --- | --- |
+| 01 | [多路画面和 IMU 怎样对齐](/Embodied-AI-Roadmap/02-data-engineering/ego-pipeline/) | 一条可回读的记录。随机选一帧，从 LeRobot 行号查回各路相机帧、时间差与原图。 |
+| 02 | [从双鱼眼 VIO 到四目定位](/Embodied-AI-Roadmap/03-perception/ego-head-tracking/) | 保存在线和离线两版头部轨迹，标出断点、参考坐标系、平移和转角误差。 |
+| 03 | [佩戴者双手识别与三维姿态](/Embodied-AI-Roadmap/03-perception/ego-hands/) | 在原图回投每只手的关节。分别统计他人手误收、交叉时换手、出画和遮挡。 |
+| 04 | [转头为什么会让手腕漂移](/Embodied-AI-Roadmap/03-perception/ego-wrist-lab/) | 调整时间偏差，跑 Python 双鱼眼实验，解释误差均值和全帧达标率的差别。 |
+| 05 | [从人手到灵巧手回放](/Embodied-AI-Roadmap/04-human-to-robot/ego-retargeting/) | 分开验证腕部位姿与手指关节，检查关节限位、指尖残差、接触和穿透。 |
+| 06 | [从回放到双臂任务](/Embodied-AI-Roadmap/05-control/mobile-dual-arm/) | 用相同物体与任务切分，对照机器人示范、人类视觉和接触标签的贡献。 |
+
+## 按故障找算法
+
+| 观察到的现象 | 先做一次对照 | 对应课程 |
+| --- | --- | --- |
+| 图像对齐，手腕仍然重影 | 在各路未拼接的原图上复核标定，画出曝光差随时间的变化 | [时空标定](/Embodied-AI-Roadmap/02-data-engineering/ego-umi-spatiotemporal-calibration/) · [MonoTag](/Embodied-AI-Roadmap/02-data-engineering/monotag-slam-metric-atlas-validity-source-audit/) |
+| 单帧手形准确，抓取深度有偏差 | 先锁定裁剪和内参，再比较单目、前臂约束与双目 | [HaMeR](/Embodied-AI-Roadmap/03-perception/hamer/) · [EgoForce](/Embodied-AI-Roadmap/03-perception/egoforce-forearm-ray-solver-source-guide/) · [EgoHand](/Embodied-AI-Roadmap/03-perception/egohand-dinov3-soma-camera-qc/) |
+| 头动手也动，短遮挡后手腕跳变 | 固定同一条头姿，替换手部时序模型，按遮挡长度分组 | [HaWoR](/Embodied-AI-Roadmap/03-perception/hawor/) · [MINT](/Embodied-AI-Roadmap/03-perception/mint/) · [Anneal](/Embodied-AI-Roadmap/03-perception/anneal-world-model-ego-annotation/) |
+| 视频能播放，训练标签错位 | 检查抽帧前后的物理时间、缺帧掩码和动作起点 | [MCAP 与 LeRobot](/Embodied-AI-Roadmap/02-data-engineering/mcap-lerobot-v3-temporal-action-contract/) · [HiFi-UMI-2K](/Embodied-AI-Roadmap/02-data-engineering/hifi-umi2k-action-video-contract/) |
+| 抓取时刻被误标 | 独立标记动作区间、接触事件和夹爪切换，查看错例 | [EgoActionBench](/Embodied-AI-Roadmap/02-data-engineering/egoactionbench-dense-atomic-actions-source-audit/) · [ActionCap](/Embodied-AI-Roadmap/02-data-engineering/actioncap-log-motion-caption/) · [EventVLA](/Embodied-AI-Roadmap/01-foundations/vla/eventvla-contact-supervision/) |
+| 人手轨迹好看，机器人回放失败 | 先做运动学回放，对比局部腕动作与工位绝对动作 | [EgoEngine](/Embodied-AI-Roadmap/04-human-to-robot/egoengine-code-reproduction/) · [TATE](/Embodied-AI-Roadmap/04-human-to-robot/tate-teleoperation-anchored-transform/) · [EgoLAM](/Embodied-AI-Roadmap/04-human-to-robot/egolam-head-hand-latent-action/) |
+
+## 如何换设备、换数据
+
+对照 [UMI](/Embodied-AI-Roadmap/02-data-engineering/umi/)、[MonoEgo](/Embodied-AI-Roadmap/02-data-engineering/monoego-deep/)、[Ego-OSCAR](/Embodied-AI-Roadmap/02-data-engineering/ego-oscar-deep/) 与 [KIWI](/Embodied-AI-Roadmap/02-data-engineering/kiwi-deep/)，先填一张设备表。记录每路相机模型、快门、时间戳含义、外参版本、左右手定义、可观测的动作和缺失字段。换设备先重做曝光对齐与回投，再判断手部网络是否需要微调。
+
+继续读 [19 项研究与对照练习](/Embodied-AI-Roadmap/02-data-engineering/ego-reading/)。每次只改一个因素，固定原片段、参考时刻、输入相机、允许的先验和评测脚本。分开报告论文结果、合成检查、公开数据复测与自采实测。
