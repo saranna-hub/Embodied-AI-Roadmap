@@ -5,19 +5,25 @@ sidebar:
   label: 首页
   order: 0
 hero:
-  tagline: 从机器学习基础到真实机器人操作，每一步都能找到对应的原理、源码和实验。
+  tagline: 从一段第一视角视频出发，恢复双手在世界中的运动，再验证机器人能否复现这次操作。
   actions:
-    - text: 开始阅读
-      link: /start/
+    - text: EGO 数据与手部位姿
+      link: ./ego/
       icon: right-arrow
-    - text: 技术分类
-      link: /taxonomy/
+    - text: 全部课程
+      link: ./catalog/
       variant: minimal
 ---
 
-## 从哪里开始？
+## 近期重点 · EGO 数据与手部位姿
 
-这里不是按论文日期堆砌摘要。建议先选一条问题线：**动作如何生成、数据怎样进入模型、如何恢复三维运动、怎样迁移给机器人**。每个专题包含原始来源、关键公式、输入输出和验证边界。
+[对齐鱼眼与 IMU](./02-data-engineering/ego-pipeline/) → [恢复头部轨迹](./03-perception/ego-head-tracking/) → [识别双手与重建关节](./03-perception/ego-hands/) → [灵巧手回放](./04-human-to-robot/ego-retargeting/)
+
+**动手算一次。** 手按在桌上，转头时手腕为什么会漂？打开[交互实验](./03-perception/ego-wrist-lab/)，拖动时间偏差，看看多少毫秒就会产生 5 mm 的误差。
+
+[每日研究记录](./radar/) · [五阶段学习路线](./start/) · [技术地图](./taxonomy/) · [复现进度](./status/)
+
+## 其他学习入口
 
 | 主要方向 | 适合从这篇开始 |
 | --- | --- |
@@ -25,9 +31,7 @@ hero:
 | 具身数据工程 | [UMI：不用机器人采集示范](./02-data-engineering/umi/) |
 | 感知与重建 | [HaMeR：一张图片恢复三维手](./03-perception/hamer/) |
 | Human-to-Robot | [Ego2Robot：从人类第一视角合成机器人数据](./04-human-to-robot/ego2robot/) |
+| 控制与执行 | [双臂取放和插接的对照实验](./05-control/mobile-dual-arm/) |
+| 仿真与评测 | [EgoSim 的持续三维状态](./06-simulation/egosim-geometry-action-persistent-3d-state-source-guide/) |
 
-### 本站如何标记内容
-
-**论文解读**：基于作者论文和原始项目资料。**源码分析**：链接到官方实现，但不等于运行复现。**实际复现**：只有记录过运行环境、命令、日志和结果才标记完成。
-
-第一批专题正在补充中。公开站点不包含私人复习或面试准备材料。
+论文数字、代码阅读、合成测试和真实数据复测分开记录。每个实验先核对传感器、训练条件与分母。

@@ -6,7 +6,9 @@ sidebar:
 
 **人类动作可以被看见，但不一定能被机器人执行。** 这里重点研究动作空间、接触关系、机器人本体约束、视角差异以及数据质量。
 
-第一篇是 [Ego2Robot](./ego2robot/)：看看动作重定向、机器人外观合成和多层质检怎样构成一条训练数据生产线。
+先完成 [从人手关键点到灵巧手回放](./ego-retargeting/)，验证腕部和指尖能否同时对齐。数据入口见 [EGO 学习路线](/Embodied-AI-Roadmap/ego/)。
+
+视频合成方向的第一篇是 [Ego2Robot](./ego2robot/)：看看动作重定向、机器人外观合成和多层质检怎样构成一条训练数据生产线。
 
 ## 从人类视频到 VLA 闭环：三篇论文路线
 
@@ -41,4 +43,3 @@ sidebar:
 ## 2026-11-18 新增：EgoX 跨本体 Transformer 与 Embodiment Dreaming
 
 **[EgoX 源码级教程：MXT+/MED 共享 Transformer、本体专属动作头、EMA future latent、HDF5 时序 Mask 及完整训练路径](./egox-mxt-embodiment-dreaming-source-audit/)**。核查 2026-11-12 原论文及新开放的 MED 源码；重点纠正其动作头不是 Flow Matching，而是 masked Smooth-L1。附两幅原创技术图、标准库 CPU 合同与作者仿真复现步骤。官方 policy checkpoints 尚未发布。
-

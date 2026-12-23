@@ -2,31 +2,35 @@
 title: 内容建设进度
 sidebar:
   order: 4
-description: 前四大领域的已完成页面、待撰写论文和复现状态
+description: "六个技术领域的代表课程、待核验选题与实际运行边界"
 ---
 
-**范围**：本阶段建设具身基础模型、具身数据工程、感知与重建、Human-to-Robot。第五、六领域保留分类入口，不把空目录写成已完成课程。
+[全部课程](/Embodied-AI-Roadmap/catalog/) 随每次构建更新。下表追踪代表专题与待核验选题，按日期查阅请到 [研究记录](/Embodied-AI-Roadmap/radar/)。
 
-### 标记规则
+## EGO 复现进度
 
-- **已上线解读**：已经在这个网站存在可阅读的技术正文；不等于完整实验复现。
-- **待深读**：已列入选题，但要先确认论文、版本和开源资料。
-- **需核验**：来自之前调研的名称/版本/规模口径，正式发布前须重新核对原始来源。
+| 环节 | 已有材料 | 还需要验证 |
+| --- | --- | --- |
+| [数据处理](/Embodied-AI-Roadmap/02-data-engineering/ego-pipeline/) | VRS 读帧、时间匹配、LeRobot 回读示例 | 真实文件上的解码与回读 |
+| [头戴定位](/Embodied-AI-Roadmap/03-perception/ego-head-tracking/) | 30 项方法和实现、29 天调研 | 在同一套自采数据上复测平移、转角及覆盖率 |
+| [双手位姿](/Embodied-AI-Roadmap/03-perception/ego-hands/) | HOT3D 公开结果、左右手与遮挡评测设计 | 在公开数据与自采数据上执行模型 |
+| [双鱼眼几何实验](/Embodied-AI-Roadmap/03-perception/ego-wrist-lab/) | 本站已运行 Python 合成验证，包含错时与缺检测对照 | 真实传感器的动态精度 |
+| [灵巧手回放](/Embodied-AI-Roadmap/04-human-to-robot/ego-retargeting/) | 重定向与关节检查步骤 | 实际运行 Allegro 回放并复核接触 |
 
 ## 01 具身基础模型
 
 | 工作/专题 | 状态 | 入口 |
 | --- | --- | --- |
-| π₀ | 已上线解读 | [模型架构、Flow Matching](./01-foundations/vla/pi0/) |
-| Diffusion Policy | 已上线解读 | [动作扩散](./01-foundations/imitation/diffusion-policy/) |
-| GR00T N1 | 已上线解读 | [双系统 VLA](./01-foundations/vla/gr00t-n1/) |
-| RDT-1B | 已上线解读 | [Diffusion Transformer](./01-foundations/vla/rdt-1b/) |
-| π₀-FAST | 已上线解读 | [动作频域 Tokenizer](./01-foundations/vla/pi0-fast/) |
-| π₀.₅、π₀.₆ | 待深读 | — |
+| π₀ | 已上线解读 | [模型架构、Flow Matching](/Embodied-AI-Roadmap/01-foundations/vla/pi0/) |
+| Diffusion Policy | 已上线解读 | [动作扩散](/Embodied-AI-Roadmap/01-foundations/imitation/diffusion-policy/) |
+| GR00T N1 | 已上线解读 | [双系统 VLA](/Embodied-AI-Roadmap/01-foundations/vla/gr00t-n1/) |
+| RDT-1B | 已上线解读 | [Diffusion Transformer](/Embodied-AI-Roadmap/01-foundations/vla/rdt-1b/) |
+| π₀-FAST | 已上线解读 | [动作频域 Tokenizer](/Embodied-AI-Roadmap/01-foundations/vla/pi0-fast/) |
+| π₀.₅、π₀.₆、π₀.₇ | 已上线解读 | [π₀.₅](/Embodied-AI-Roadmap/01-foundations/vla/pi05-deep/) · [RECAP](/Embodied-AI-Roadmap/01-foundations/vla/pi06-recap-deep/) · [π₀.₇](/Embodied-AI-Roadmap/01-foundations/vla/pi07-deep/) |
 | RT-1、RT-2、OpenVLA | 待深读 | — |
-| ACT | 已上线解读 | [Action Chunking Transformer](./01-foundations/imitation/act/) |
+| ACT | 已上线解读 | [Action Chunking Transformer](/Embodied-AI-Roadmap/01-foundations/imitation/act/) |
 | 强化学习基础 | 待深读 | — |
-| Ego4WAM | 已上线解读 | [EGO 数据 scaling](./01-foundations/world-models/ego4wam/) |
+| Ego4WAM | 已上线解读 | [EGO 数据 scaling](/Embodied-AI-Roadmap/01-foundations/world-models/ego4wam/) |
 | InternW0、IronMind、AtomEgo、Zeva-Ego、HABILIS | 需核验 | — |
 | Dyna、Gen、世界模型其他家族 | 需核验成员的技术继承关系 | — |
 
@@ -34,48 +38,49 @@ description: 前四大领域的已完成页面、待撰写论文和复现状态
 
 | 工作/专题 | 状态 | 入口 |
 | --- | --- | --- |
-| 原始 UMI | 已上线解读 | [UMI 采集与动作对齐](./02-data-engineering/umi/) |
-| PolyUMI、HIL-UMI、Open-AoE | 需核验 | — |
+| 原始 UMI | 已上线解读 | [UMI 采集与动作对齐](/Embodied-AI-Roadmap/02-data-engineering/umi/) |
+| PolyUMI、HIL-UMI | 需核验 | — |
 | EgoDex、EgoVerse、Ego4D、Ego-Exo4D | 待深读 | — |
 | 工业数据集 Egocentric-10K、IndEgo、EgoLab | 需核验数据口径 | — |
 | 数据手套与触觉：UVTA、DexTouch-WM、Touch2Robot | 需核验 | — |
-| LeRobot、MCAP、HDF5、RLDS | 待工程教程 | — |
+| LeRobot、MCAP | 已上线解读 | [时序与动作](/Embodied-AI-Roadmap/02-data-engineering/mcap-lerobot-v3-temporal-action-contract/) |
+| HDF5、RLDS | 待工程教程 | — |
 
 ## 03 感知与重建
 
 | 工作/专题 | 状态 | 入口 |
 | --- | --- | --- |
-| HaMeR | 已上线解读 | [单帧三维手](./03-perception/hamer/) |
-| HaWoR | 已上线解读 | [世界坐标手部运动](./03-perception/hawor/) |
-| MINT | 已上线解读 | [相机与双手联合恢复](./03-perception/mint/) |
-| WiLoR、Dyn-HaMR、ACE-Ego-Hand | 需核验 | — |
-| Ego-Exo4D-HM、HandMVNet、EgoForce | 需核验 | — |
-| ORB-SLAM3、VINS-Fusion、Basalt、OpenVINS | 待专题 | — |
+| HaMeR | 已上线解读 | [单帧三维手](/Embodied-AI-Roadmap/03-perception/hamer/) |
+| HaWoR | 已上线解读 | [世界坐标手部运动](/Embodied-AI-Roadmap/03-perception/hawor/) |
+| MINT | 已上线解读 | [相机与双手联合恢复](/Embodied-AI-Roadmap/03-perception/mint/) |
+| Dyn-HaMR、ACE-Ego-Hand | 需核验 | — |
+| EgoForce、EgoHand | 已上线解读 | [前臂射线求解](/Embodied-AI-Roadmap/03-perception/egoforce-forearm-ray-solver-source-guide/) · [相机几何](/Embodied-AI-Roadmap/03-perception/egohand-dinov3-soma-camera-qc/) |
+| Ego-Exo4D-HM、HandMVNet | 需核验 | — |
+| ORB-SLAM3、VINS-Fusion、Basalt、OpenVINS | 已收录对比 | [头戴定位](/Embodied-AI-Roadmap/03-perception/ego-head-tracking/) |
 | Depth Anything、物体 6DoF、HOI 与 Affordance | 待专题 | — |
 
 ## 04 Human-to-Robot
 
 | 工作/专题 | 状态 | 入口 |
 | --- | --- | --- |
-| Ego2Robot | 已上线解读 | [Robot-format 数据合成](./04-human-to-robot/ego2robot/) |
-| UMI-Bridge | 已上线解读 | [动作锚定潜变量](./04-human-to-robot/umi-bridge/) |
-| HumanEgo | 已上线解读 | [物体中心交互](./04-human-to-robot/humanego/) |
+| Ego2Robot | 已上线解读 | [Robot-format 数据合成](/Embodied-AI-Roadmap/04-human-to-robot/ego2robot/) |
+| UMI-Bridge | 已上线解读 | [动作锚定潜变量](/Embodied-AI-Roadmap/04-human-to-robot/umi-bridge/) |
+| HumanEgo | 已上线解读 | [物体中心交互](/Embodied-AI-Roadmap/04-human-to-robot/humanego/) |
 | EgoWild2Dex、DexRoam、EgoHumanoid-V2 | 需核验 | — |
 | FlashDexRetarget、DexAgent、RAPID、Praxis | 需核验 | — |
 | λ₀ / HumanVerse-500、Whole-Body UMI | 需核验 | — |
 | Object-centric / Contact-centric 技术比较 | 待专题 | — |
 
-### 复现状态
+WiLoR 和 Open-AoE 的使用条件见 [手部重定向](/Embodied-AI-Roadmap/04-human-to-robot/ego-retargeting/)。[EgoEngine](/Embodied-AI-Roadmap/04-human-to-robot/egoengine-code-reproduction/) 有独立的代码阅读路线。
 
-目前这些页面均为**文献与源码层面的技术解读**。在本仓库尚未记录对应 GPU 环境、训练日志、评测输出之前，任何文章都不应宣称“已完整复现”。
+## 05 控制与执行
 
-### 已知工程限制
+[双臂实践计划](/Embodied-AI-Roadmap/05-control/mobile-dual-arm/) · [执行失败检测](/Embodied-AI-Roadmap/05-control/trace-attention-failure-detection/) · [流式动作解码](/Embodied-AI-Roadmap/05-control/flashvla-streaming-flow-action-decoding/)
 
-- **Markdown→网页构建**已提交，但 GitHub Pages 的最终构建结果需检查 GitHub Actions。
-- **KaTeX**已配置并接入数学语法检查，尚需检查线上真实渲染。
-- 按前四大领域增量撰写，未写完的论文明确保留在清单，不自动生成空泛“已完成”文章。
+## 06 仿真与评测
 
+[EgoSim](/Embodied-AI-Roadmap/06-simulation/egosim-geometry-action-persistent-3d-state-source-guide/) · [LIBERO 泛化评测](/Embodied-AI-Roadmap/06-simulation/minerva-libero-capacity-and-generalization/)
 
-### 2026-11-19：EgoForce 前臂引导的单目 3D 定位
+## 如何判断证据
 
-新增 [EgoForce 源码级教程](./03-perception/egoforce-forearm-ray-solver-source-guide/)：HALO、FARM、跨相机 RSS 推导、错误内参与退化负例、工业 EGO 数据合同，附两张 SVG 与 CPU 验证。未执行 GPU 模型或真实工业数据精度复测。
+“已上线解读”表示有可阅读的文章。作者报告的数字沿用论文的评测条件。合成实验只检查给定假设下的数学或接口。完整复现需另有环境、数据版本、命令、运行日志和评测输出。[构建与线上检查](https://github.com/saranna-hub/Embodied-AI-Roadmap/actions/workflows/pages.yml) 仅验证页面、公式、资源与工作流中列出的测试。

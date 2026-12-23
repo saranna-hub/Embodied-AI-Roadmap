@@ -200,6 +200,11 @@ jobs:
           set -euo pipefail
           python3 examples/eventvla_contact_contract_cpu.py | tee /tmp/eventvla-contact.log
           grep -q 'PASS ALL: EventVLA independent synthetic contracts' /tmp/eventvla-contact.log
+      - name: Verify handbook catalogue and EGO geometry
+        run: |
+          set -euo pipefail
+          python3 examples/ego_hand_lab.py
+          python3 scripts/check-ego-catalog.py
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -1131,3 +1136,56 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS EventVLA HTML KaTeX and two SVG checks."
+          check_html "/status/" 0
+          check_html "/05-control/" 0
+          check_html "/start/" 0
+          check_html "/math-check/" 0
+          check_html "/03-perception/hawor/" 0
+          check_html "/03-perception/" 0
+          check_html "/03-perception/mint/" 0
+          check_html "/03-perception/hamer/" 0
+          check_html "/01-foundations/vla/rdt-1b/" 0
+          check_html "/01-foundations/vla/gr00t-n1/" 0
+          check_html "/01-foundations/" 0
+          check_html "/01-foundations/world-models/ego4wam/" 0
+          check_html "/01-foundations/imitation/act/" 0
+          check_html "/01-foundations/imitation/diffusion-policy/" 0
+          check_html "/06-simulation/" 0
+          check_html "/02-data-engineering/" 0
+          check_html "/02-data-engineering/umi/" 0
+          check_html "/04-human-to-robot/humanego/" 0
+          check_html "/04-human-to-robot/" 0
+          check_html "/04-human-to-robot/umi-bridge/" 0
+          check_html "/04-human-to-robot/ego2robot/" 0
+          check_html "/00-prerequisites/vision/" 0
+          check_html "/00-prerequisites/flow-matching/" 0
+          check_html "/00-prerequisites/" 0
+          check_html "/00-prerequisites/vision-encoder-deep/" 0
+          check_html "/00-prerequisites/probability-optimization/" 0
+          check_html "/00-prerequisites/robot-kinematics-deep/" 0
+          check_html "/00-prerequisites/transformer-02-attention/" 0
+          check_html "/00-prerequisites/transformer-03-block/" 0
+          check_html "/00-prerequisites/transformer-01-linear-algebra/" 0
+          check_html "/00-prerequisites/diffusion-flow-deep/" 0
+          check_html "/00-prerequisites/tensors-training/" 0
+          check_html "/taxonomy/" 0
+          check_html "/radar/" 0
+          check_html "/catalog/" 0
+          grep -q 'id="book-index"' /tmp/roadmap-page.html
+          check_html "/ego/" 0
+          check_html "/02-data-engineering/ego-pipeline/" 0
+          check_html "/02-data-engineering/ego-reading/" 0
+          check_html "/03-perception/ego-head-tracking/" 1
+          check_html "/03-perception/ego-wrist-lab/" 3
+          grep -q '手腕同步误差计算器' /tmp/roadmap-page.html
+          check_html "/03-perception/ego-hands/" 1
+          check_html "/04-human-to-robot/ego-retargeting/" 3
+          check_html "/05-control/mobile-dual-arm/" 0
+          for name in ego-packet ego-hand-evidence; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/ego-hand-verified.svg
+            grep -q '<svg' /tmp/ego-hand-verified.svg
+            grep -q '</svg>' /tmp/ego-hand-verified.svg
+            echo "PASS SVG $file"
+          done
+          echo "PASS EGO data and hand pose course, diagrams and handbook catalogue."

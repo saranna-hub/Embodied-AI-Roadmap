@@ -6,6 +6,10 @@ sidebar:
 
 本章专门回答人类操作视频中的“**谁在动、在哪里、以什么相机/世界坐标运动、标注能否用于训练**”。从二维检测到三维手形，从相机系到世界系，中间有多次不可省略的标定与可观测性判断。
 
+## 多目 EGO 实操
+
+先看 [头戴定位与四目复现](./ego-head-tracking/)，再看 [双手身份与三维重建](./ego-hands/)。用 [转头误差实验](./ego-wrist-lab/) 判断漂移是否可能来自时钟。最后进入 [灵巧手重定向](/Embodied-AI-Roadmap/04-human-to-robot/ego-retargeting/)。
+
 ## 推荐学习顺序
 
 1. [HaMeR：Transformer + MANO 的单目三维手部重建](./hamer/)：理解形状、姿态、弱/透视相机与 2D→3D 不适定性。
@@ -14,6 +18,6 @@ sidebar:
 4. **[EgoForce：FARM 前臂约束、HALO 和多相机 Ray Space Solver](./egoforce-forearm-ray-solver-source-guide/)**：2026-11-19 源码级数学推导、可观测性与工业 EGO 质检，附两张架构图及 CPU 正反例。
 5. [MINT](./mint/)：补充手部结构与时序技术，重点对照输入和监督条件。
 
-**工程延伸**：学习 [EGO/UMI 时空标定](../../02-data-engineering/ego-umi-spatiotemporal-calibration/) 后，再读 [MCAP → LeRobot v3 的时序与动作合同](../../02-data-engineering/mcap-lerobot-v3-temporal-action-contract/)；3D 手重建不等于机器人动作监督，也不自动获得真实接触力。
+**工程延伸**：学习 [EGO/UMI 时空标定](../02-data-engineering/ego-umi-spatiotemporal-calibration/) 后，再读 [MCAP → LeRobot v3 的时序与动作合同](../02-data-engineering/mcap-lerobot-v3-temporal-action-contract/)；3D 手重建不等于机器人动作监督，也不自动获得真实接触力。
 
 > **2026-11-12 更新**：EgoHand 论文与官方代码已核对；此站新增合成 CPU 验证，尚未执行官方 GPU 模型推理、精度复测或真机验证。
