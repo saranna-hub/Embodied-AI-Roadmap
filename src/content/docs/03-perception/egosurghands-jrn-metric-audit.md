@@ -34,10 +34,10 @@ $$
 米转毫米只在统计输出时乘 1000。PA-MPJPE 则先求相似变换：
 
 $$
-e_{\rm PA}=\min_{s>0,R\in SO(3),t}{1\over |V|}\sum_{j\in V}\|sRP_j+t-G_j\|_2
+(s^*,R^*,t^*)=\arg\min_{s>0,R\in SO(3),t}\sum_{j\in V}\|sRP_j+t-G_j\|_2^2
 $$
 
-上式为对齐后平均距离的直观表达；实际 Umeyama 求解最小平方残差，再计算平均欧氏距离，并非直接优化平均距离。以行向量矩阵 X、Y 为中心化点集，分解 X 的转置乘 Y 得到 UΣV 的转置，令
+求解最小平方残差的相似变换后，再计算有效点的平均欧氏距离，得到 PA-MPJPE。以行向量矩阵 X、Y 为中心化点集，分解 X 的转置乘 Y 得到 UΣV 的转置，令
 
 $$
 D=\operatorname{diag}(1,1,\det(UV^\top)),\qquad R_{\rm row}=UDV^\top,\qquad s={\operatorname{tr}(\Sigma D)\over\|X\|_F^2}.
