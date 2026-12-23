@@ -42,3 +42,7 @@ sidebar:
 对照 [UMI](/Embodied-AI-Roadmap/02-data-engineering/umi/)、[MonoEgo](/Embodied-AI-Roadmap/02-data-engineering/monoego-deep/)、[Ego-OSCAR](/Embodied-AI-Roadmap/02-data-engineering/ego-oscar-deep/) 与 [KIWI](/Embodied-AI-Roadmap/02-data-engineering/kiwi-deep/)，先填一张设备表。记录每路相机模型、快门、时间戳含义、外参版本、左右手定义、可观测的动作和缺失字段。换设备先重做曝光对齐与回投，再判断手部网络是否需要微调。
 
 继续读 [19 项研究与对照练习](/Embodied-AI-Roadmap/02-data-engineering/ego-reading/)。每次只改一个因素，固定原片段、参考时刻、输入相机、允许的先验和评测脚本。分开报告论文结果、合成检查、公开数据复测与自采实测。
+
+## 2026-12-23｜头部6DoF、双手世界系位姿与 Agent 技能调用
+
+**[联合技术调研：VIO/多鱼眼 IMU、POEM-v2/EgoHand/HaWoR、Skill4Harness/Fast-RUA](./03-perception/ego-head-hand-agent-skills-research-2026/)**。从曝光和坐标链到单/多目手部基线，再到任务级技能切分与直接调用 VLA；列出统一数据合同、错误案例和五项同协议验证。源码细读：[POEM-v2](./03-perception/poem-v2-multiview-hand-source-debug/)；Agent：[Fast-RUA](./04-human-to-robot/fast-rua-robot-use-agent/)。
