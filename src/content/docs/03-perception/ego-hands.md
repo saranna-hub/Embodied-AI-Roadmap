@@ -111,3 +111,6 @@ $$
 ---
 
 [专题路线](/Embodied-AI-Roadmap/ego/) · [下一课 · 转头误差实验](/Embodied-AI-Roadmap/03-perception/ego-wrist-lab/)
+
+
+进阶：[EgoSurgHands 与 JRN 双头校正、绝对误差及覆盖率](/Embodied-AI-Roadmap/03-perception/egosurghands-jrn-metric-audit/)。
