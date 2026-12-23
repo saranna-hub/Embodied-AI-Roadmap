@@ -13,6 +13,8 @@ sidebar:
 - **动手做。** [手腕错时计算器与 Python 实验](/Embodied-AI-Roadmap/03-perception/ego-wrist-lab/) · [灵巧手回放](/Embodied-AI-Roadmap/04-human-to-robot/ego-retargeting/) · [双臂取放与插接](/Embodied-AI-Roadmap/05-control/mobile-dual-arm/)。
 - **拓展。** [19 项 EGO 研究及练习](/Embodied-AI-Roadmap/02-data-engineering/ego-reading/)。本次实跑部分为合成几何测试，真实数据复测待做。
 
+- **手部位姿进阶。** [EgoSurgHands：双头校正、绝对位置与覆盖率](/Embodied-AI-Roadmap/03-perception/egosurghands-jrn-metric-audit/)；作者报告与独立 CPU 合成反例分开记录，真实数据与 GPU 复现待验证。
+
 ## 早期记录
 
 日期按北京时间归档。有编号的项目使用合并日期，点编号可见具体改动。其余按原始课程记录归档。完整正文、原始来源、证据边界与实验条件见每篇文章。

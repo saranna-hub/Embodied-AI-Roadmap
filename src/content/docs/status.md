@@ -17,6 +17,8 @@ description: "六个技术领域的代表课程、待核验选题与实际运行
 | [双鱼眼几何实验](/Embodied-AI-Roadmap/03-perception/ego-wrist-lab/) | 本站已运行 Python 合成验证，包含错时与缺检测对照 | 真实传感器的动态精度 |
 | [灵巧手回放](/Embodied-AI-Roadmap/04-human-to-robot/ego-retargeting/) | 重定向与关节检查步骤 | 实际运行 Allegro 回放并复核接触 |
 
+| [EgoSurgHands 指标与 JRN](/Embodied-AI-Roadmap/03-perception/egosurghands-jrn-metric-audit/) | 同协议结果与 CPU 合成指标反例 | 受限数据访问、逐文件源码、GPU 与独立精度参考 |
+
 ## 01 具身基础模型
 
 | 工作/专题 | 状态 | 入口 |

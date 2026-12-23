@@ -33,6 +33,10 @@ sidebar:
 | 抓取时刻被误标 | 独立标记动作区间、接触事件和夹爪切换，查看错例 | [EgoActionBench](/Embodied-AI-Roadmap/02-data-engineering/egoactionbench-dense-atomic-actions-source-audit/) · [ActionCap](/Embodied-AI-Roadmap/02-data-engineering/actioncap-log-motion-caption/) · [EventVLA](/Embodied-AI-Roadmap/01-foundations/vla/eventvla-contact-supervision/) |
 | 人手轨迹好看，机器人回放失败 | 先做运动学回放，对比局部腕动作与工位绝对动作 | [EgoEngine](/Embodied-AI-Roadmap/04-human-to-robot/egoengine-code-reproduction/) · [TATE](/Embodied-AI-Roadmap/04-human-to-robot/tate-teleoperation-anchored-transform/) · [EgoLAM](/Embodied-AI-Roadmap/04-human-to-robot/egolam-head-hand-latent-action/) |
 
+## 进阶实验
+
+[手形与绝对腕位置：EgoSurgHands、JRN 与指标反例](/Embodied-AI-Roadmap/03-perception/egosurghands-jrn-metric-audit/)：冻结主干、分离根平移与相对关节残差，检查跨佩戴者泛化和缺失输出。
+
 ## 如何换设备、换数据
 
 对照 [UMI](/Embodied-AI-Roadmap/02-data-engineering/umi/)、[MonoEgo](/Embodied-AI-Roadmap/02-data-engineering/monoego-deep/)、[Ego-OSCAR](/Embodied-AI-Roadmap/02-data-engineering/ego-oscar-deep/) 与 [KIWI](/Embodied-AI-Roadmap/02-data-engineering/kiwi-deep/)，先填一张设备表。记录每路相机模型、快门、时间戳含义、外参版本、左右手定义、可观测的动作和缺失字段。换设备先重做曝光对齐与回投，再判断手部网络是否需要微调。
