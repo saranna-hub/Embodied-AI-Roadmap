@@ -204,6 +204,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 examples/ego_hand_lab.py
+          python3 -m pip install --quiet numpy
+          python3 examples/egosurghands_metrics_lab.py
           python3 scripts/check-ego-catalog.py
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
@@ -1189,3 +1191,11 @@ jobs:
             echo "PASS SVG $file"
           done
           echo "PASS EGO data and hand pose course, diagrams and handbook catalogue."
+          check_html "/03-perception/egosurghands-jrn-metric-audit/" 8
+          for name in egosurghands-jrn-contract egosurghands-metrics; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/ego-hand-metric-verified.svg
+            grep -q '<svg' /tmp/ego-hand-metric-verified.svg
+            grep -q '</svg>' /tmp/ego-hand-metric-verified.svg
+            echo "PASS SVG $file"
+          done
