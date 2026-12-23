@@ -43,3 +43,7 @@ sidebar:
 ## 2026-11-18 新增：EgoX 跨本体 Transformer 与 Embodiment Dreaming
 
 **[EgoX 源码级教程：MXT+/MED 共享 Transformer、本体专属动作头、EMA future latent、HDF5 时序 Mask 及完整训练路径](./egox-mxt-embodiment-dreaming-source-audit/)**。核查 2026-11-12 原论文及新开放的 MED 源码；重点纠正其动作头不是 Flow Matching，而是 masked Smooth-L1。附两幅原创技术图、标准库 CPU 合同与作者仿真复现步骤。官方 policy checkpoints 尚未发布。
+
+## 2026-12-23｜具身 Agent 直接调用技能
+
+[Fast-RUA 深度教程：3D Harness、短推理 SFT、GRPO 与机器人技能工具](./fast-rua-robot-use-agent/)；[头手世界位姿→技能片段→Agent/VLA 联合数据管线](../03-perception/ego-head-hand-agent-skills-research-2026/)。与 [Skill4Harness 论文](https://arxiv.org/abs/2612.22178) 对照：主 Agent 分解任务、技能专家负责局部动作、执行片段回流技能后训练。
