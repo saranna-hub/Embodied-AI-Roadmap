@@ -86,3 +86,11 @@ WiLoR 和 Open-AoE 的使用条件见 [手部重定向](/Embodied-AI-Roadmap/04-
 ## 如何判断证据
 
 “已上线解读”表示有可阅读的文章。作者报告的数字沿用论文的评测条件。合成实验只检查给定假设下的数学或接口。完整复现需另有环境、数据版本、命令、运行日志和评测输出。[构建与线上检查](https://github.com/saranna-hub/Embodied-AI-Roadmap/actions/workflows/pages.yml) 仅验证页面、公式、资源与工作流中列出的测试。
+
+## 2026-12-23｜多目手部与 Agent 技能调用专题
+
+| 专题 | 已新增 | 真实复现边界 |
+| --- | --- | --- |
+| [POEM-v2 多目 Mesh 与推理排错](/Embodied-AI-Roadmap/03-perception/poem-v2-multiview-hand-source-debug/) | 源码入口、T_cw/K/手侧合同、训练推理 2×2 排查 | 官方权重/自采 GPU 未跑 |
+| [EGO 头手 + Skill4Harness 路线](/Embodied-AI-Roadmap/03-perception/ego-head-hand-agent-skills-research-2026/) | 三条定位基线、联合世界系数据合同与五个同协议实验 | 实验设计，尚未在同一自采数据上验证 |
+| [Fast-RUA Agent 工具调用](/Embodied-AI-Roadmap/04-human-to-robot/fast-rua-robot-use-agent/) | Harness/SFT/GRPO、复现及工程边界 | 未执行 GPU/真机 |
