@@ -33,14 +33,14 @@ $$
 
 ### 2.1 时间与外参误差预算
 
-设头盔角速度 \(\omega\)、手腕到相机半径 \(r\)、相机曝光时差 \(\delta t\)：
+设头盔角速度 $\omega$、手腕到相机半径 $r$、相机曝光时差 $\delta t$：
 
 $$
 e_{\mathrm{rotation}}\approx r\omega\delta t,\qquad
 e_{\mathrm{translation}}\approx v\delta t.
 $$
 
-例如 \(r=0.4m,\ \omega=1rad/s,\ \delta t=10ms\) 时，旋转导致约4mm的几何不一致。这只是量纲估计，没算外参、重建和视觉深度误差；5mm 目标不能只靠单项 ATE 推断能否达到。
+例如 $r=0.4m,\ \omega=1rad/s,\ \delta t=10ms$ 时，旋转导致约4mm的几何不一致。这只是量纲估计，没算外参、重建和视觉深度误差；5mm 目标不能只靠单项 ATE 推断能否达到。
 
 ### 2.2 同协议头位姿实验
 
@@ -60,7 +60,7 @@ $$
 
 ### 3.1 左右手、身份、遮挡的样本合同
 
-每一帧记录 \`subject_id\`（佩戴者/他人）、\`hand_side\`、\`visibility\`、\`in_frame\`、\`root_pose_valid\`、\`joints_valid_mask[21]\`、\`frame_id\`、\`timestamp_ns\`、\`source_method\` 和 \`confidence\`。出画补齐必须单独记录 \`is_imputed=true\`，不能给同等真值权重。
+每一帧记录 `subject_id`（佩戴者/他人）、`hand_side`、`visibility`、`in_frame`、`root_pose_valid`、`joints_valid_mask[21]`、`frame_id`、`timestamp_ns`、`source_method` 和 `confidence`。出画补齐必须单独记录 `is_imputed=true`，不能给同等真值权重。
 
 动态物体遮挡下，两只手可能分别跨多个相机可见：需要每一路相机重新匹配同一只手，跨时序维护佩戴者身份，并对出画后的再入画进行显式重关联。建议至少有三组难例：静止手+转头、左右手交叉、手遮挡/完全出画再入画。
 
@@ -112,8 +112,8 @@ $$
 $$
 
 - **L0 原始索引**：同步多目帧、IMU、真实曝光时间、设备与标定版本。
-- **L1 空间标签**：\(T_{WH}\)、\(T_{WC_i}\)、\(\mathrm{hand\_mesh/joints/root}\)、物体6DoF及坐标变换有效性。
-- **L2 技能片段**：\`skill_id,start_ns,end_ns,goal,preconditions,postconditions\`，保留失败与空白段。
+- **L1 空间标签**：$T_{WH}$、$T_{WC_i}$、$\mathrm{hand\_mesh/joints/root}$、物体6DoF及坐标变换有效性。
+- **L2 技能片段**：`skill_id,start_ns,end_ns,goal,preconditions,postconditions`，保留失败与空白段。
 - **L3 行为/结果**：机器人状态、工具调用、执行轨迹、末端成功验证、接管、失败原因。
 - **L4 训练导出**：VLA 通过 LeRobot 输出 image/state/action；Agent 通过 JSONL 输出 observation→tool call→feedback/reward；World Model 输出 state/action→future state。
 
