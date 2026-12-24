@@ -46,3 +46,7 @@ sidebar:
 ## 2026-12-23｜头部6DoF、双手世界系位姿与 Agent 技能调用
 
 **[联合技术调研：VIO/多鱼眼 IMU、POEM-v2/EgoHand/HaWoR、Skill4Harness/Fast-RUA](./03-perception/ego-head-hand-agent-skills-research-2026/)**。从曝光和坐标链到单/多目手部基线，再到任务级技能切分与直接调用 VLA；列出统一数据合同、错误案例和五项同协议验证。源码细读：[POEM-v2](./03-perception/poem-v2-multiview-hand-source-debug/)；Agent：[Fast-RUA](./04-human-to-robot/fast-rua-robot-use-agent/)。
+
+## 2026-12-24｜跨设备时钟进阶
+
+[Aria Gen2 多设备时钟、曝光及世界系对齐](/Embodied-AI-Roadmap/02-data-engineering/aria-gen2-clock-exposure-world-contract/)。按时钟映射→实际曝光差→空间参考三道质量门排查，保留重复帧、映射缺口及原始纳秒索引；附标准库 CPU 验证与真实数据对照设计。
