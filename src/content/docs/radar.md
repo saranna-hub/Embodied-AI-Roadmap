@@ -7,6 +7,10 @@ sidebar:
 
 [全部课程](/Embodied-AI-Roadmap/catalog/) · [EGO 学习路线](/Embodied-AI-Roadmap/ego/) · [内容与复现进度](/Embodied-AI-Roadmap/status/) · [最近提交](https://github.com/saranna-hub/Embodied-AI-Roadmap/commits/main/)
 
+## 2026-12-24
+
+- **数据工程进阶。** [Aria Gen2 多设备时钟、曝光及世界系对齐](/Embodied-AI-Roadmap/02-data-engineering/aria-gen2-clock-exposure-world-contract/)：区分 SubGHz 时钟映射、相机曝光配对与空间配准；新增整数纳秒、映射缺口、重复帧、运动误差 CPU 合同和两幅原理图。真实 VRS 与硬件独立参考未复测。
+
 ## 2026-12-23
 
 - **从原始数据到双手。** [多相机与 IMU 对齐、LeRobot 回读](/Embodied-AI-Roadmap/02-data-engineering/ego-pipeline/) · [头戴定位 30 项与 29 天核查](/Embodied-AI-Roadmap/03-perception/ego-head-tracking/) · [HOT3D 单双视角、左右手和遮挡](/Embodied-AI-Roadmap/03-perception/ego-hands/)。
@@ -14,6 +18,8 @@ sidebar:
 - **拓展。** [19 项 EGO 研究及练习](/Embodied-AI-Roadmap/02-data-engineering/ego-reading/)。本次实跑部分为合成几何测试，真实数据复测待做。
 
 - **手部位姿进阶。** [EgoSurgHands：双头校正、绝对位置与覆盖率](/Embodied-AI-Roadmap/03-perception/egosurghands-jrn-metric-audit/)；作者报告与独立 CPU 合成反例分开记录，真实数据与 GPU 复现待验证。
+
+- **补记 PR #37。** [POEM-v2](/Embodied-AI-Roadmap/03-perception/poem-v2-multiview-hand-source-debug/) · [Fast-RUA](/Embodied-AI-Roadmap/04-human-to-robot/fast-rua-robot-use-agent/) · [头手与技能联合路线](/Embodied-AI-Roadmap/03-perception/ego-head-hand-agent-skills-research-2026/) 已合并，前次 Actions build/audit/deploy 成功，但三页缺少逐页线上 curl 证据。此次尝试补齐，不宣称 GPU 或真机复现。
 
 ## 早期记录
 

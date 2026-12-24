@@ -207,6 +207,8 @@ jobs:
           python3 -m pip install --quiet numpy
           python3 examples/egosurghands_metrics_lab.py
           python3 scripts/check-ego-catalog.py
+      - name: Validate Aria Gen2 independent clock contracts
+        run: python3 examples/aria_gen2_clock_contract_cpu.py
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -1197,5 +1199,18 @@ jobs:
             curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/ego-hand-metric-verified.svg
             grep -q '<svg' /tmp/ego-hand-metric-verified.svg
             grep -q '</svg>' /tmp/ego-hand-metric-verified.svg
+            echo "PASS SVG $file"
+          done
+
+          # New lessons and previously omitted PR #37 routes: fail closed.
+          check_html "/02-data-engineering/aria-gen2-clock-exposure-world-contract/" 7
+          check_html "/03-perception/poem-v2-multiview-hand-source-debug/" 5
+          check_html "/04-human-to-robot/fast-rua-robot-use-agent/" 5
+          check_html "/03-perception/ego-head-hand-agent-skills-research-2026/" 3
+          for name in aria-gen2-clock-system aria-gen2-clock-detail poem-v2-system poem-v2-detail fast-rua-system fast-rua-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/ego-clock-verified.svg
+            grep -q '<svg' /tmp/ego-clock-verified.svg
+            grep -q '</svg>' /tmp/ego-clock-verified.svg
             echo "PASS SVG $file"
           done

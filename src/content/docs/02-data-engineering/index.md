@@ -43,3 +43,7 @@ sidebar:
 ## 2026-11-23 新增：MonoTag SLAM 官方源码与米制 Atlas 有效性审计
 
 **[MonoTag 源码级进阶：IPPE 双解判别、尺度可观性、A/B 工位 Metric Reanchor、回溯 PnP、147D 状态 / 12D 腕局部动作与 LeRobot v3 Mask](./monotag-slam-metric-atlas-validity-source-audit/)**。在原有 [MonoEgo 采集入门](./monoego-deep/) 的基础上对照 2026-09 原论文、官方 MonoTag-SLAM 发布、运行哈希和 LeRobot 导出源码，给出两张原创架构图及7组 CPU 正负例。特别区分静止腕标记 1–3mm 精密性与动态绝对腕定位、map_id/revision 及零填充无效标签；不将本地合成测试当成官方 C++ 系统或 VLA 真实复现。
+
+## 2026-12-24｜跨设备时钟进阶
+
+[Aria Gen2 多设备时钟、曝光及世界系对齐](/Embodied-AI-Roadmap/02-data-engineering/aria-gen2-clock-exposure-world-contract/)。按时钟映射→实际曝光差→空间参考三道质量门排查，保留重复帧、映射缺口及原始纳秒索引；附标准库 CPU 验证与真实数据对照设计。

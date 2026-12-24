@@ -94,3 +94,7 @@ WiLoR 和 Open-AoE 的使用条件见 [手部重定向](/Embodied-AI-Roadmap/04-
 | [POEM-v2 多目 Mesh 与推理排错](/Embodied-AI-Roadmap/03-perception/poem-v2-multiview-hand-source-debug/) | 源码入口、T_cw/K/手侧合同、训练推理 2×2 排查 | 官方权重/自采 GPU 未跑 |
 | [EGO 头手 + Skill4Harness 路线](/Embodied-AI-Roadmap/03-perception/ego-head-hand-agent-skills-research-2026/) | 三条定位基线、联合世界系数据合同与五个同协议实验 | 实验设计，尚未在同一自采数据上验证 |
 | [Fast-RUA Agent 工具调用](/Embodied-AI-Roadmap/04-human-to-robot/fast-rua-robot-use-agent/) | Harness/SFT/GRPO、复现及工程边界 | 未执行 GPU/真机 |
+
+## 2026-12-24｜时钟与曝光合同
+
+[Aria Gen2 多设备时钟、曝光及世界系对齐](/Embodied-AI-Roadmap/02-data-engineering/aria-gen2-clock-exposure-world-contract/)：新增官方 Gen2 时钟转换 API 说明、误差预算、两幅 SVG 和独立 Python CPU 验证（本地已通过）；待真实 Pilot VRS、外部时码板和 LeRobot 实际回读。
