@@ -163,3 +163,7 @@ for k in (0, 16, 49):
 ---
 
 [专题路线](/Embodied-AI-Roadmap/ego/) · [下一课 · 头戴定位与失跟排查](/Embodied-AI-Roadmap/03-perception/ego-head-tracking/)
+
+## 2026-12-24｜跨设备时钟进阶
+
+[Aria Gen2 多设备时钟、曝光及世界系对齐](/Embodied-AI-Roadmap/02-data-engineering/aria-gen2-clock-exposure-world-contract/)。按时钟映射→实际曝光差→空间参考三道质量门排查，保留重复帧、映射缺口及原始纳秒索引；附标准库 CPU 验证与真实数据对照设计。
