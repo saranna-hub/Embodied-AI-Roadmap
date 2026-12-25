@@ -50,3 +50,5 @@ sidebar:
 ## 2026-12-24｜跨设备时钟进阶
 
 [Aria Gen2 多设备时钟、曝光及世界系对齐](/Embodied-AI-Roadmap/02-data-engineering/aria-gen2-clock-exposure-world-contract/)。按时钟映射→实际曝光差→空间参考三道质量门排查，保留重复帧、映射缺口及原始纳秒索引；附标准库 CPU 验证与真实数据对照设计。
+
+**2026-12-25｜[HOT3D 双手身份、掩码与评测](/Embodied-AI-Roadmap/03-perception/hot3d-hand-identity-mask-evaluation/)**：按手、视角、时码解析姿态与 mask，区分可见和可用，补充腕部6DoF、覆盖率、左右手交换和短时失败的同协议验证。独立 CPU 合成测试通过，真实数据与 GPU 复测待做。

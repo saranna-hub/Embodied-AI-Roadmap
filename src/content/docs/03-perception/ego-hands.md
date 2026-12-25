@@ -114,3 +114,5 @@ $$
 
 
 进阶：[EgoSurgHands 与 JRN 双头校正、绝对误差及覆盖率](/Embodied-AI-Roadmap/03-perception/egosurghands-jrn-metric-audit/)。
+
+**2026-12-25｜[HOT3D 双手身份、掩码与评测](/Embodied-AI-Roadmap/03-perception/hot3d-hand-identity-mask-evaluation/)**：按手、视角、时码解析姿态与 mask，区分可见和可用，补充腕部6DoF、覆盖率、左右手交换和短时失败的同协议验证。独立 CPU 合成测试通过，真实数据与 GPU 复测待做。

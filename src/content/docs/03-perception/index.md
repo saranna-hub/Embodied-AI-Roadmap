@@ -21,3 +21,5 @@ sidebar:
 **工程延伸**：学习 [EGO/UMI 时空标定](../02-data-engineering/ego-umi-spatiotemporal-calibration/) 后，再读 [MCAP → LeRobot v3 的时序与动作合同](../02-data-engineering/mcap-lerobot-v3-temporal-action-contract/)；3D 手重建不等于机器人动作监督，也不自动获得真实接触力。
 
 > **2026-11-12 更新**：EgoHand 论文与官方代码已核对；此站新增合成 CPU 验证，尚未执行官方 GPU 模型推理、精度复测或真机验证。
+
+**2026-12-25｜[HOT3D 双手身份、掩码与评测](/Embodied-AI-Roadmap/03-perception/hot3d-hand-identity-mask-evaluation/)**：按手、视角、时码解析姿态与 mask，区分可见和可用，补充腕部6DoF、覆盖率、左右手交换和短时失败的同协议验证。独立 CPU 合成测试通过，真实数据与 GPU 复测待做。

@@ -209,6 +209,8 @@ jobs:
           python3 scripts/check-ego-catalog.py
       - name: Validate Aria Gen2 independent clock contracts
         run: python3 examples/aria_gen2_clock_contract_cpu.py
+      - name: Validate HOT3D independent identity and mask contracts
+        run: python3 examples/hot3d_hand_contract_cpu.py
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -1212,5 +1214,13 @@ jobs:
             curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/ego-clock-verified.svg
             grep -q '<svg' /tmp/ego-clock-verified.svg
             grep -q '</svg>' /tmp/ego-clock-verified.svg
+            echo "PASS SVG $file"
+          done
+          check_html "/03-perception/hot3d-hand-identity-mask-evaluation/" 8
+          for name in hot3d-hand-mask-system hot3d-hand-mask-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/hot3d-verified.svg
+            grep -q '<svg' /tmp/hot3d-verified.svg
+            grep -q '</svg>' /tmp/hot3d-verified.svg
             echo "PASS SVG $file"
           done

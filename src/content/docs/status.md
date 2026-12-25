@@ -98,3 +98,5 @@ WiLoR 和 Open-AoE 的使用条件见 [手部重定向](/Embodied-AI-Roadmap/04-
 ## 2026-12-24｜时钟与曝光合同
 
 [Aria Gen2 多设备时钟、曝光及世界系对齐](/Embodied-AI-Roadmap/02-data-engineering/aria-gen2-clock-exposure-world-contract/)：新增官方 Gen2 时钟转换 API 说明、误差预算、两幅 SVG 和独立 Python CPU 验证（本地已通过）；待真实 Pilot VRS、外部时码板和 LeRobot 实际回读。
+
+**2026-12-25｜[HOT3D 双手身份、掩码与评测](/Embodied-AI-Roadmap/03-perception/hot3d-hand-identity-mask-evaluation/)**：按手、视角、时码解析姿态与 mask，区分可见和可用，补充腕部6DoF、覆盖率、左右手交换和短时失败的同协议验证。独立 CPU 合成测试通过，真实数据与 GPU 复测待做。
