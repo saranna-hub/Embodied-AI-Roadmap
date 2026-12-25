@@ -7,6 +7,10 @@ sidebar:
 
 [全部课程](/Embodied-AI-Roadmap/catalog/) · [EGO 学习路线](/Embodied-AI-Roadmap/ego/) · [内容与复现进度](/Embodied-AI-Roadmap/status/) · [最近提交](https://github.com/saranna-hub/Embodied-AI-Roadmap/commits/main/)
 
+## 2026-12-25
+
+- **手部位姿进阶。** [HOT3D 双手身份、掩码与评测](/Embodied-AI-Roadmap/03-perception/hot3d-hand-identity-mask-evaluation/)：核查 HOT3D loader、TIME_CODE 最近邻门控与挑战评测 19 点、每10帧抽样；新增覆盖率及身份交换合成反例与两张图。上次 PR #38 的 build、阻断式全站 HTML audit、deploy 成功，线上日志确认 Aria Gen2、POEM-v2、Fast-RUA 和头手技能联合页及配套 SVG。真实 GPU/动捕复测仍待做。
+
 ## 2026-12-24
 
 - **数据工程进阶。** [Aria Gen2 多设备时钟、曝光及世界系对齐](/Embodied-AI-Roadmap/02-data-engineering/aria-gen2-clock-exposure-world-contract/)：区分 SubGHz 时钟映射、相机曝光配对与空间配准；新增整数纳秒、映射缺口、重复帧、运动误差 CPU 合同和两幅原理图。真实 VRS 与硬件独立参考未复测。
