@@ -23,3 +23,6 @@ sidebar:
 > **2026-11-12 更新**：EgoHand 论文与官方代码已核对；此站新增合成 CPU 验证，尚未执行官方 GPU 模型推理、精度复测或真机验证。
 
 **2026-12-25｜[HOT3D 双手身份、掩码与评测](/Embodied-AI-Roadmap/03-perception/hot3d-hand-identity-mask-evaluation/)**：按手、视角、时码解析姿态与 mask，区分可见和可用，补充腕部6DoF、覆盖率、左右手交换和短时失败的同协议验证。独立 CPU 合成测试通过，真实数据与 GPU 复测待做。
+
+
+**2026-12-26｜[EgoPressure：多视角 MANO 与接触压力标注](./egopressure-contact-mano-multiview/)**：从 HaMeR/SAM 初始化、七路 RGB-D 几何约束、DIB-R 可微渲染、身份形状固定到 UV 压力映射；特别核查米/毫米、depth-to-color 注册及许可边界。未声称完成 GPU 复现。
