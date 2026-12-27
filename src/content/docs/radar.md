@@ -68,3 +68,8 @@ sidebar:
 | 2026-11-12 | [EgoHand](/Embodied-AI-Roadmap/03-perception/egohand-dinov3-soma-camera-qc/) |
 | 2026-11-06 | [MCAP 到 LeRobot v3](/Embodied-AI-Roadmap/02-data-engineering/mcap-lerobot-v3-temporal-action-contract/) |
 | 2026-10-17 | [π₀ 公式校正](/Embodied-AI-Roadmap/01-foundations/vla/pi0/) [#1](https://github.com/saranna-hub/Embodied-AI-Roadmap/pull/1) · 初始学习目录 |
+
+
+## 2026-12-27｜EGO 双腕多视角研究
+
+新增 [EgoWrist + EgoHandBench 课程](../03-perception/egowrist-egohandbench-multiview-world-pose/)。重点：head+dual-wrist RGB互补观测；WiLoR token多视角融合；VGGT-Ω相机轨迹初始化与腕相机attachment refinement；EgoHandBench将7个数据集统一MANO/针孔相机、固定split并对漏检加惩罚。代码状态已核查：EgoWrist仓库仍为coming soon。
