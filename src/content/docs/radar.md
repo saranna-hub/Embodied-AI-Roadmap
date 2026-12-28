@@ -73,3 +73,8 @@ sidebar:
 ## 2026-12-27｜EGO 双腕多视角研究
 
 新增 [EgoWrist + EgoHandBench 课程](../03-perception/egowrist-egohandbench-multiview-world-pose/)。重点：head+dual-wrist RGB互补观测；WiLoR token多视角融合；VGGT-Ω相机轨迹初始化与腕相机attachment refinement；EgoHandBench将7个数据集统一MANO/针孔相机、固定split并对漏检加惩罚。代码状态已核查：EgoWrist仓库仍为coming soon。
+
+
+## 2026-12-28｜Kalibr 时间外参可观性与静止手漂移
+
+[Kalibr 进阶：时差符号、运动退化、独立留出验证](/Embodied-AI-Roadmap/02-data-engineering/kalibr-offset-observability-contract/)。补充官方角速度相关初始化、连续时间目标、一维秩亏反例、5组 CPU 合成验证及 LeRobot 源索引合同；原版与真实硬件标定未执行。

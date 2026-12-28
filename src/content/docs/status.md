@@ -112,3 +112,8 @@ WiLoR 和 Open-AoE 的使用条件见 [手部重定向](/Embodied-AI-Roadmap/04-
 | 专题 | 已新增 | 复现边界 |
 | --- | --- | --- |
 | [EgoWrist + EgoHandBench](/Embodied-AI-Roadmap/03-perception/egowrist-egohandbench-multiview-world-pose/) | MVHT逐关节视角融合、VGGT-Ω初始化、腕相机附着/时间约束、contact顶点、统一评测指标与失败矩阵 | EgoWrist官方代码尚未发布；EgoHandBench可运行评测入口尚待本地执行 |
+
+
+## 2026-12-28｜Kalibr 时间外参可观性与静止手漂移
+
+[Kalibr 进阶：时差符号、运动退化、独立留出验证](/Embodied-AI-Roadmap/02-data-engineering/kalibr-offset-observability-contract/)。补充官方角速度相关初始化、连续时间目标、一维秩亏反例、5组 CPU 合成验证及 LeRobot 源索引合同；原版与真实硬件标定未执行。
