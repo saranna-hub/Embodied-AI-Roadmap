@@ -26,3 +26,6 @@ sidebar:
 
 
 **2026-12-26｜[EgoPressure：多视角 MANO 与接触压力标注](./egopressure-contact-mano-multiview/)**：从 HaMeR/SAM 初始化、七路 RGB-D 几何约束、DIB-R 可微渲染、身份形状固定到 UV 压力映射；特别核查米/毫米、depth-to-color 注册及许可边界。未声称完成 GPU 复现。
+
+
+**2026-12-27｜[EgoWrist 与 EgoHandBench：头戴+双腕多视角融合、逐关节视角注意力、VGGT-Ω世界系细化、接触顶点预测，以及统一手部评测协议。特别标注 EgoWrist 作者代码仍为 coming soon，EgoHandBench evaluator 可先行复现。](./egowrist-egohandbench-multiview-world-pose/)

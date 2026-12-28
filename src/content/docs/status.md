@@ -105,3 +105,10 @@ WiLoR 和 Open-AoE 的使用条件见 [手部重定向](/Embodied-AI-Roadmap/04-
 ## 2026-12-26｜EGO 手部接触与多视角标注
 
 [EgoPressure：多视角 MANO、RGB-D 几何拟合与接触压力映射](/Embodied-AI-Roadmap/03-perception/egopressure-contact-mano-multiview/)：新增方法架构、参数与坐标合同、单位陷阱、迁移数据 schema、失败排查及同协议消融设计。论文/官方工具已核查；GPU和原始数据复现尚未执行。
+
+
+## 2026-12-27｜EGO 双腕多视角与统一评测
+
+| 专题 | 已新增 | 复现边界 |
+| --- | --- | --- |
+| [EgoWrist + EgoHandBench](/Embodied-AI-Roadmap/03-perception/egowrist-egohandbench-multiview-world-pose/) | MVHT逐关节视角融合、VGGT-Ω初始化、腕相机附着/时间约束、contact顶点、统一评测指标与失败矩阵 | EgoWrist官方代码尚未发布；EgoHandBench可运行评测入口尚待本地执行 |
