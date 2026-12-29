@@ -117,3 +117,8 @@ WiLoR 和 Open-AoE 的使用条件见 [手部重定向](/Embodied-AI-Roadmap/04-
 ## 2026-12-28｜Kalibr 时间外参可观性与静止手漂移
 
 [Kalibr 进阶：时差符号、运动退化、独立留出验证](/Embodied-AI-Roadmap/02-data-engineering/kalibr-offset-observability-contract/)。补充官方角速度相关初始化、连续时间目标、一维秩亏反例、5组 CPU 合成验证及 LeRobot 源索引合同；原版与真实硬件标定未执行。
+
+
+## 2026-12-29｜鱼眼双目手部射线与透视裁剪
+
+[鱼眼双目手部重建：虚拟透视裁剪、射线三角化与误差门控](/Embodied-AI-Roadmap/03-perception/fisheye-hand-ray-perspective-crop/)。核查公开论文摘要与 OpenCV 鱼眼几何，独立推导虚拟相机旋转和射线最小二乘；5类 CPU 合成检查通过，真实设备、论文网络及 GPU 未复现。补充错时、弱视差、错误针孔反投影的反例。

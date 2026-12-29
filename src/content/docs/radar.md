@@ -7,6 +7,10 @@ sidebar:
 
 [全部课程](/Embodied-AI-Roadmap/catalog/) · [EGO 学习路线](/Embodied-AI-Roadmap/ego/) · [内容与复现进度](/Embodied-AI-Roadmap/status/) · [最近提交](https://github.com/saranna-hub/Embodied-AI-Roadmap/commits/main/)
 
+## 2026-12-29｜鱼眼双目手部射线与透视裁剪
+
+[鱼眼双目手部重建：虚拟透视裁剪、射线三角化与误差门控](/Embodied-AI-Roadmap/03-perception/fisheye-hand-ray-perspective-crop/)。核查公开论文摘要与 OpenCV 鱼眼几何，独立推导虚拟相机旋转和射线最小二乘；5类 CPU 合成检查通过，真实设备、论文网络及 GPU 未复现。补充错时、弱视差、错误针孔反投影的反例。
+
 ## 2026-12-25
 
 - **手部位姿进阶。** [HOT3D 双手身份、掩码与评测](/Embodied-AI-Roadmap/03-perception/hot3d-hand-identity-mask-evaluation/)：核查 HOT3D loader、TIME_CODE 最近邻门控与挑战评测 19 点、每10帧抽样；新增覆盖率及身份交换合成反例与两张图。上次 PR #38 的 build、阻断式全站 HTML audit、deploy 成功，线上日志确认 Aria Gen2、POEM-v2、Fast-RUA 和头手技能联合页及配套 SVG。真实 GPU/动捕复测仍待做。
