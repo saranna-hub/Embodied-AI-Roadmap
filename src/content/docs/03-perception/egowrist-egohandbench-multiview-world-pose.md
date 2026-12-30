@@ -23,19 +23,19 @@ sidebar:
 
 # 2. MVHT：可变视角的手部 Transformer
 
-令时刻 \(t\) 的可用视角集合为 \(\mathcal V_t\)，每路输入为手部 crop \(I_{t,v}\)。作者在预训练 WiLoR 单视角手模型上增加多视角融合，同时保留预训练解码器。每路编码产生：
+令时刻 $t$ 的可用视角集合为 $\mathcal V_t$，每路输入为手部 crop $I_{t,v}$。作者在预训练 WiLoR 单视角手模型上增加多视角融合，同时保留预训练解码器。每路编码产生：
 - 16个 pose tokens：1个根朝向 token + 15个手指局部姿态 token；
 - 1个 shape token、1个 camera token；
 - 192个 patch tokens。
 
 融合块交替做**单视角内部的 frame attention**和**跨视角 global attention**；缺失视角由二值 mask 屏蔽。共享评分函数为每个局部关节 token 和 shape token 学习视角权重：
 
-\[
+$$
 \alpha_{v,k}=\frac{\exp(q_k^\top z_{v,k})}{\sum_{v'\in\mathcal V_t}\exp(q_k^\top z_{v',k})},\quad
 \bar z_k=\sum_{v\in\mathcal V_t}\alpha_{v,k}z_{v,k}.
-\]
+$$
 
-这里 \(k\) 是局部关节/形状 token。不同手指可以从不同相机取证：食指被头戴视角遮住时，腕相机可能有更高权重；根朝向和相机 token 保持视角特定，避免把各视角相机朝向错误平均成一个方向。
+这里 $k$ 是局部关节/形状 token。不同手指可以从不同相机取证：食指被头戴视角遮住时，腕相机可能有更高权重；根朝向和相机 token 保持视角特定，避免把各视角相机朝向错误平均成一个方向。
 
 ![MVHT视角融合细节](/Embodied-AI-Roadmap/diagrams/egowrist-mvht-detail.svg)
 
@@ -45,39 +45,39 @@ sidebar:
 
 ## 3. 从相机系手形到共享世界系
 
-MVHT本身逐帧工作，世界轨迹由后续几何细化完成。对头戴相机 \(H\)、左右腕相机 \(W_b\)，先通过 VGGT-\(\Omega\) 初始化相机轨迹，再联合优化世界系手腕根位置 \(u_{t,b}\) 与小幅旋转修正。目标包含三类约束：
+MVHT本身逐帧工作，世界轨迹由后续几何细化完成。对头戴相机 $H$、左右腕相机 $W_b$，先通过 VGGT-$\Omega$ 初始化相机轨迹，再联合优化世界系手腕根位置 $u_{t,b}$ 与小幅旋转修正。目标包含三类约束：
 
-\[
+$$
 L_{\rm world}=
 \lambda_{\rm reproj}L_{\rm reproj}+
 \lambda_{\rm attach}L_{\rm attach}+
 \lambda_{\rm temporal}L_{\rm temporal}.
-\]
+$$
 
-- **重投影项**：将世界系手网格经每个相机的 \(T_{C_vW}(t)\) 投影回图像，匹配各视角观察。
+- **重投影项**：将世界系手网格经每个相机的 $T_{C_vW}(t)$ 投影回图像，匹配各视角观察。
 - **腕相机附着项**：腕相机相对人体腕部的安装位置应在短时间内近似固定；若相机与手腕之间的刚性/近刚性偏移已标定，手腕位置与腕相机轨迹必须一致。
 - **时间平滑项**：约束手腕世界轨迹和姿态变化，抑制逐帧抖动，但不能把快速接触动作过度平滑。
 
 坐标链要明确写出：
 
-\[
+$$
 T_{WC_v}(t)=T_{WH}(t)T_{HC_v}(t),\qquad
 X_W=T_{WC_v}(t)X_{C_v}.
-\]
+$$
 
-若腕相机随手腕转动，\(T_{HC_v}(t)\) 不是常数；不能把腕相机当成固定安装在头盔上的外参。相机内参、畸变模型、帧时间戳和相机轨迹都必须版本化。
+若腕相机随手腕转动，$T_{HC_v}(t)$ 不是常数；不能把腕相机当成固定安装在头盔上的外参。相机内参、畸变模型、帧时间戳和相机轨迹都必须版本化。
 
 ## 4. 接触预测：顶点概率不是力传感器
 
 EgoWrist为手网格顶点预测接触概率。数据标注中的几何接触可用手顶点到物体表面距离阈值构建，例如作者采用的约10 mm邻域定义；网络输出是视觉/几何定义下的接触类别，不是法向力、切向力或压力的物理测量。
 
 建议数据 schema 区分：
-- \`contact_prob[N_vertices]\`：网络概率；
-- \`contact_geom[N_vertices]\`：由手物表面距离阈值生成的几何标签；
-- \`contact_sensor\`：触觉/力传感器实测；
-- \`contact_valid_mask\`：该帧物体模型和手网格都可靠时才有效。
+- `contact_prob[N_vertices]`：网络概率；
+- `contact_geom[N_vertices]`：由手物表面距离阈值生成的几何标签；
+- `contact_sensor`：触觉/力传感器实测；
+- `contact_valid_mask`：该帧物体模型和手网格都可靠时才有效。
 
-不能把三种来源混成同一个 \`contact=true\`。物体姿态误差、网格尺度误差会直接改变距离阈值标签。
+不能把三种来源混成同一个 `contact=true`。物体姿态误差、网格尺度误差会直接改变距离阈值标签。
 
 # 5. EgoHandBench：解决跨论文比较不可比
 
@@ -98,7 +98,7 @@ EgoHandBench将7个公开 EGO 数据集统一成 MANO 与针孔相机约定，�
 
 这解释了一个常见假象：模型PA-p很好，但MPJPE-abs-p很差，说明手型可能准确，根位置/尺度仍错。若只报PA-MPJPE，会掩盖工业抓取所需的腕部绝对位置误差。
 
-未匹配手不会简单丢弃：协议将漏检手纳入带惩罚的指标（\`-p\`）。因此只对检测成功帧计算MPJPE会人为抬高成绩。排行榜的总体分数还将六个域内数据集与Gen-HumanEgo野外组等权，不能只挑容易的域内数据集。
+未匹配手不会简单丢弃：协议将漏检手纳入带惩罚的指标（`-p`）。因此只对检测成功帧计算MPJPE会人为抬高成绩。排行榜的总体分数还将六个域内数据集与Gen-HumanEgo野外组等权，不能只挑容易的域内数据集。
 
 ## 5.2 同协议实验矩阵
 
@@ -118,18 +118,18 @@ EgoHandBench将7个公开 EGO 数据集统一成 MANO 与针孔相机约定，�
 EgoWrist论文作者仓库当前只写“Code coming soon”，因此现阶段可复现内容限于论文公式、数据合同和独立几何验证；不能写成已跑通训练脚本。EgoHandBench提供公开 evaluator 和 baselines，可优先作为真实可运行的评测入口。
 
 对多目鱼眼 EGO 采集，需先把原始鱼眼统一到已标定的针孔/统一投影平面，并把每帧内参随 crop/resize 更新；腕部相机另建随时间变化的轨迹，不能复用头盔固定外参。LeRobot导出时保留：
-- 每路原始帧索引与 \`timestamp_ns\`；
-- \`T_WC_head(t)\`、\`T_WC_left_wrist(t)\`、\`T_WC_right_wrist(t)\`；
-- \`hand_root_pose_world\`、\`joints_3d_world\`、MANO参数；
+- 每路原始帧索引与 `timestamp_ns`；
+- `T_WC_head(t)`、`T_WC_left_wrist(t)`、`T_WC_right_wrist(t)`；
+- `hand_root_pose_world`、`joints_3d_world`、MANO参数；
 - per-view可见性、缺失视角mask、接触来源与valid mask；
-- 标定版本、模型版本、\`is_imputed\` 和评测协议版本。
+- 标定版本、模型版本、`is_imputed` 和评测协议版本。
 
 不要只保存拼接视频。拼接画面用于浏览，模型训练与几何重建必须保留各路独立帧、内参、畸变和时间关系。
 
 # 7. 可执行复现顺序
 
 1. **先跑 EgoHandBench baseline/evaluator**：确认数据下载、固定 split、预测格式、漏检惩罚和全部指标都能在同一环境运行。
-2. **再做 EgoWrist 论文复核**：逐节核对 MVHT token、view mask、视角权重、接触头、VGGT-\(\Omega\)初始化和attachment refinement；代码发布前不伪造安装命令。
+2. **再做 EgoWrist 论文复核**：逐节核对 MVHT token、view mask、视角权重、接触头、VGGT-$\Omega$初始化和attachment refinement；代码发布前不伪造安装命令。
 3. **先离线做几何 sanity check**：已知点投影、腕相机刚性连接、时间偏移敏感性、缺失视角mask。
 4. **代码公开后复现**：固定commit、checkpoint、数据版本、设备、输入分辨率和全部配置；先跑作者demo，再跑论文协议，最后才替换自采鱼眼数据。
 

@@ -67,3 +67,7 @@ sidebar:
 ## 2026-12-29｜鱼眼双目手部射线与透视裁剪
 
 [鱼眼双目手部重建：虚拟透视裁剪、射线三角化与误差门控](/Embodied-AI-Roadmap/03-perception/fisheye-hand-ray-perspective-crop/)。核查公开论文摘要与 OpenCV 鱼眼几何，独立推导虚拟相机旋转和射线最小二乘；5类 CPU 合成检查通过，真实设备、论文网络及 GPU 未复现。补充错时、弱视差、错误针孔反投影的反例。
+
+## 2026-12-30｜视频帧血缘与标签回读
+
+[EGO 视频 VFR→CFR 帧血缘与 LeRobot 回读](/Embodied-AI-Roadmap/02-data-engineering/ego-video-cfr-frame-lineage-contract/)：区分媒体 PTS 和真实曝光，显式保留逐视角源帧 ID、重复帧 mask 和标签 revision；独立 CPU 合成 MP4 实际编解码及侧车负例通过，真实 LeRobot/GPU/设备复测待做。

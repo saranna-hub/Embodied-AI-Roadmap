@@ -215,6 +215,11 @@ jobs:
         run: |
           python3 examples/kalibr_observability_cpu.py
           python3 examples/fisheye_hand_ray_cpu.py
+      - name: Validate EGO CFR MP4 lineage and sidecar contracts
+        run: |
+          set -euo pipefail
+          python3 examples/ego_video_lineage_cpu.py | tee /tmp/ego-video-lineage.log
+          grep -q 'PASS ALL: EGO video lineage synthetic contracts' /tmp/ego-video-lineage.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -1231,13 +1236,22 @@ jobs:
 
           # Explicit online gates for lessons omitted from previous workflow.
           check_html "/03-perception/egopressure-contact-mano-multiview/" 4
-          check_html "/03-perception/egowrist-egohandbench-multiview-world-pose/" 0
-          check_html "/02-data-engineering/kalibr-offset-observability-contract/" 0
+          check_html "/03-perception/egowrist-egohandbench-multiview-world-pose/" 3
+          check_html "/02-data-engineering/kalibr-offset-observability-contract/" 10
           check_html "/03-perception/fisheye-hand-ray-perspective-crop/" 7
           for name in egopressure-multiview-contact egowrist-system egowrist-mvht-detail kalibr-offset-system kalibr-offset-detail fisheye-hand-ray-system fisheye-hand-ray-detail; do
             file="/diagrams/$name.svg"
             curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/ego-ray-verified.svg
             grep -q '<svg' /tmp/ego-ray-verified.svg
             grep -q '</svg>' /tmp/ego-ray-verified.svg
+            echo "PASS SVG $file"
+          done
+
+          check_html "/02-data-engineering/ego-video-cfr-frame-lineage-contract/" 6
+          for name in ego-video-lineage-system ego-video-lineage-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/ego-video-lineage-verified.svg
+            grep -q '<svg' /tmp/ego-video-lineage-verified.svg
+            grep -q '</svg>' /tmp/ego-video-lineage-verified.svg
             echo "PASS SVG $file"
           done
