@@ -215,11 +215,25 @@ jobs:
         run: |
           python3 examples/kalibr_observability_cpu.py
           python3 examples/fisheye_hand_ray_cpu.py
+      - name: Install FFmpeg for blocking MP4 lineage test
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
       - name: Validate EGO CFR MP4 lineage and sidecar contracts
         run: |
           set -euo pipefail
           python3 examples/ego_video_lineage_cpu.py | tee /tmp/ego-video-lineage.log
           grep -q 'PASS ALL: EGO video lineage synthetic contracts' /tmp/ego-video-lineage.log
+      - name: Validate EGO hand uncertainty independent CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/ego_uncertainty_cpu.py | tee /tmp/ego-uncertainty.log
+          grep -q 'PASS ALL: EGO hand uncertainty synthetic contracts' /tmp/ego-uncertainty.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -1253,5 +1267,13 @@ jobs:
             curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/ego-video-lineage-verified.svg
             grep -q '<svg' /tmp/ego-video-lineage-verified.svg
             grep -q '</svg>' /tmp/ego-video-lineage-verified.svg
+            echo "PASS SVG $file"
+          done
+          check_html "/03-perception/ego-hand-robust-fusion-uncertainty/" 10
+          for name in ego-hand-uncertainty-system ego-hand-uncertainty-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/ego-uncertainty-verified.svg
+            grep -q '<svg' /tmp/ego-uncertainty-verified.svg
+            grep -q '</svg>' /tmp/ego-uncertainty-verified.svg
             echo "PASS SVG $file"
           done
