@@ -87,3 +87,13 @@ sidebar:
 ## 2026-12-28｜Kalibr 时间外参可观性与静止手漂移
 
 [Kalibr 进阶：时差符号、运动退化、独立留出验证](/Embodied-AI-Roadmap/02-data-engineering/kalibr-offset-observability-contract/)。补充官方角速度相关初始化、连续时间目标、一维秩亏反例、5组 CPU 合成验证及 LeRobot 源索引合同；原版与真实硬件标定未执行。
+
+
+## 2026-12-30｜视频帧血缘与标签回读
+
+[视频 VFR→CFR 与 LeRobot 回读](/Embodied-AI-Roadmap/02-data-engineering/ego-video-cfr-frame-lineage-contract/)：独立合成 MP4 测试本地通过；12月30日 CI 因缺少 ffmpeg 失败，尚未部署。
+
+
+## 2026-12-31｜多目手部鲁棒融合与置信度
+
+[多视角手部鲁棒融合、3D协方差与腕部6DoF不确定性](/Embodied-AI-Roadmap/03-perception/ego-hand-robust-fusion-uncertainty/)：核查 Simon、Lee-Civera 与 Anipose 官方方法和接口；新增内点拒绝、视差退化、共享头姿误差传播、95%椭球校准、数据有效性合同及六类独立 CPU 合成验证。真实数据、原版 MATLAB、GPU 和腕部6DoF完整协方差实现尚未复现。

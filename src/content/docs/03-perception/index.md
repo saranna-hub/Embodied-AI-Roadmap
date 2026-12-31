@@ -29,3 +29,8 @@ sidebar:
 
 
 **2026-12-27｜[EgoWrist 与 EgoHandBench：头戴+双腕多视角融合、逐关节视角注意力、VGGT-Ω世界系细化、接触顶点预测，以及统一手部评测协议。特别标注 EgoWrist 作者代码仍为 coming soon，EgoHandBench evaluator 可先行复现。](./egowrist-egohandbench-multiview-world-pose/)
+
+
+## 2026-12-31｜多目手部鲁棒融合与置信度
+
+[多视角手部鲁棒融合、3D协方差与腕部6DoF不确定性](/Embodied-AI-Roadmap/03-perception/ego-hand-robust-fusion-uncertainty/)：核查 Simon、Lee-Civera 与 Anipose 官方方法和接口；新增内点拒绝、视差退化、共享头姿误差传播、95%椭球校准、数据有效性合同及六类独立 CPU 合成验证。真实数据、原版 MATLAB、GPU 和腕部6DoF完整协方差实现尚未复现。
