@@ -234,6 +234,11 @@ jobs:
           set -euo pipefail
           python3 examples/ego_uncertainty_cpu.py | tee /tmp/ego-uncertainty.log
           grep -q 'PASS ALL: EGO hand uncertainty synthetic contracts' /tmp/ego-uncertainty.log
+      - name: Validate EGO palm frame and cross-joint covariance CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/ego_palm_frame_cpu.py | tee /tmp/ego-palm-frame.log
+          grep -q 'PASS ALL: EGO palm frame independent synthetic contracts' /tmp/ego-palm-frame.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -1275,5 +1280,14 @@ jobs:
             curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/ego-uncertainty-verified.svg
             grep -q '<svg' /tmp/ego-uncertainty-verified.svg
             grep -q '</svg>' /tmp/ego-uncertainty-verified.svg
+            echo "PASS SVG $file"
+          done
+
+          check_html "/03-perception/ego-palm-frame-mano-wrist-contract/" 10
+          for name in ego-palm-frame-system ego-palm-frame-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/ego-palm-frame-verified.svg
+            grep -q '<svg' /tmp/ego-palm-frame-verified.svg
+            grep -q '</svg>' /tmp/ego-palm-frame-verified.svg
             echo "PASS SVG $file"
           done
