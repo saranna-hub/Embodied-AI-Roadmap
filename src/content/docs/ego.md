@@ -76,3 +76,8 @@ sidebar:
 ## 2026-12-31｜多目手部鲁棒融合与置信度
 
 [多视角手部鲁棒融合、3D协方差与腕部6DoF不确定性](/Embodied-AI-Roadmap/03-perception/ego-hand-robust-fusion-uncertainty/)：核查 Simon、Lee-Civera 与 Anipose 官方方法和接口；新增内点拒绝、视差退化、共享头姿误差传播、95%椭球校准、数据有效性合同及六类独立 CPU 合成验证。真实数据、原版 MATLAB、GPU 和腕部6DoF完整协方差实现尚未复现。
+
+
+## 2027-01-01｜掌面坐标系与腕部6DoF协方差
+
+[MANO 根参数、掌面帧和跨关节6D协方差](/Embodied-AI-Roadmap/03-perception/ego-palm-frame-mano-wrist-contract/)：构建左右手语义帧、拒绝几何退化、区分 MANO transl 与真实腕点，推导 9×9→6×6 协方差并讨论遮挡插值。独立 NumPy 六项合成测试通过（4000次采样，95%椭球实际覆盖约94.7%）；未执行原版 MANO、真实设备或时序插值验证。
