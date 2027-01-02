@@ -239,6 +239,11 @@ jobs:
           set -euo pipefail
           python3 examples/ego_palm_frame_cpu.py | tee /tmp/ego-palm-frame.log
           grep -q 'PASS ALL: EGO palm frame independent synthetic contracts' /tmp/ego-palm-frame.log
+      - name: Validate SHaRe independent stereo and temporal CPU contracts
+        run: |
+          set -euo pipefail
+          python3 examples/share_temporal_cpu.py | tee /tmp/share-temporal.log
+          grep -q 'PASS ALL: SHaRe independent synthetic contracts' /tmp/share-temporal.log
       - name: Audit rendered pages (blocking, site-wide)
         run: npm run validate:render
       - name: Validate executable EGO UMI synthetic pose benchmark
@@ -1289,5 +1294,14 @@ jobs:
             curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/ego-palm-frame-verified.svg
             grep -q '<svg' /tmp/ego-palm-frame-verified.svg
             grep -q '</svg>' /tmp/ego-palm-frame-verified.svg
+            echo "PASS SVG $file"
+          done
+
+          check_html "/03-perception/share-stereo-causal-hand-refinement/" 10
+          for name in share-hand-system share-hand-detail; do
+            file="/diagrams/$name.svg"
+            curl --fail --location --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 --silent --show-error "$ROOT$file" -o /tmp/share-hand-verified.svg
+            grep -q '<svg' /tmp/share-hand-verified.svg
+            grep -q '</svg>' /tmp/share-hand-verified.svg
             echo "PASS SVG $file"
           done
