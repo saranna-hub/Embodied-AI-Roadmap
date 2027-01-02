@@ -104,3 +104,8 @@ sidebar:
 ## 2027-01-01｜掌面坐标系与腕部6DoF协方差
 
 [MANO 根参数、掌面帧和跨关节6D协方差](/Embodied-AI-Roadmap/03-perception/ego-palm-frame-mano-wrist-contract/)：构建左右手语义帧、拒绝几何退化、区分 MANO transl 与真实腕点，推导 9×9→6×6 协方差并讨论遮挡插值。独立 NumPy 六项合成测试通过（4000次采样，95%椭球实际覆盖约94.7%）；未执行原版 MANO、真实设备或时序插值验证。
+
+
+## 2027-01-02｜SHaRe 双目度量手重建与因果时序细化
+
+[SHaRe：显式深度、双眼表面锚点、MANO 时序修正与出画复位](/Embodied-AI-Roadmap/03-perception/share-stereo-causal-hand-refinement/)：核查 2026-12-30 论文和官方公开推理接口、非商业许可；补充世界系滤波负例、深度回退和前缀一致性。独立 NumPy 六项合成测试通过，未运行官方 GPU、权重或真实设备。
